@@ -123,9 +123,9 @@ td.vendor{font-weight:600}
   </section>
 
   <section class="card" id="part-bar">
-    <p class="zoom-title">各型号各档位的智力指数（混排，从高到低；只列智力 ≥ 35 的档位，颜色越浅为该型号越低的档位）</p>
+    <p class="zoom-title">各型号各档位的智力指数（从高到低混排，仅列 40 分及以上。颜色越浅，档位越低）</p>
     <div class="chart chart-bar">
-      <canvas id="cb" role="img" aria-label="横向条形图，所有型号的各思考档位按智力指数从高到低混排，只列 35 分及以上，颜色表示厂商，深浅表示档位高低，斜纹条形为虚线系列。"></canvas>
+      <canvas id="cb" role="img" aria-label="横向条形图，各思考档位按智力指数从高到低排列，仅列 40 分及以上。颜色表示厂商，深浅表示档位高低，斜纹表示虚线系列。"></canvas>
     </div>
     <div class="legend" id="bar-legend"></div>
     <p class="dash-note" id="bar-key">斜纹 = 虚线系列，该模型的评分与实际表现疑似存在差异</p>
@@ -137,7 +137,7 @@ td.vendor{font-weight:600}
       <thead>
         <tr>
           <th>厂商</th><th>型号</th><th>思考档位（原名）</th><th>思考档位</th>
-          <th class="num">智力指数</th><th class="num">每任务花费（美元）</th><th>入图</th><th>备注</th>
+          <th class="num">智力指数</th><th class="num">每任务花费（美元）</th><th>入散点图</th><th>备注</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -221,8 +221,6 @@ function smallPng(canvas, done){
      pts:[[0.04,18,'medium'],[0.07,21,'high'],[0.10,23,'xhigh'],[0.15,28,'max']]},
     {name:'GPT-6.2 Astra', fam:'GPT', letter:'O', color:'#e34948', note:'',
      pts:[[0.66,46,'low'],[1.62,57,'medium'],[2.07,60,'high'],[2.52,62,'xhigh'],[4.00,62,'max']]},
-    {name:'Gemini 3.8 Flash', fam:'Gemini', letter:'G', color:'#d55181', note:'已标弃用（Status: All 可见）；单价 $0.75 / $3.75；low 档无花费数据，未入图',
-     pts:[[2.61,30,'medium'],[3.02,31,'high']]},
     {name:'Gemini 4 Argon', fam:'Gemini', letter:'G', color:'#7a1f5c', note:'AA 收录 medium、high 两档（单价 $4 / $20）；2026-11-30 v5.0.2 核对 high 51 分 / $7.06、medium 48 分 / $8.63',
      pts:[[8.63,48,'medium'],[7.06,51,'high']]},
     {name:'Gemini 4 Carbon', fam:'Gemini', letter:'G', color:'#0891b2', note:'AA 当前按标准价格列示。',
@@ -265,17 +263,19 @@ function smallPng(canvas, done){
   ];
 
   var EXCL = [
-    {fam:'GPT', name:'GPT-6 Astra', lv:'—', y:'—', x:'—', why:'2026-11-18 AA Current 榜单已换为 GPT-6.2 Astra，旧版移出图表'},
-    {fam:'GPT', name:'GPT-6.1 Sol', lv:'—', y:'—', x:'—', why:'2026-11-18 AA Current 榜单已换为 GPT-6.2 Sol，旧版移出图表'},
-    {fam:'Qwen', name:'Qwen 3.8 Max (0902)', lv:'—', y:'—', x:'—', why:'2026-11-16 在 AA Current 榜单中未再列出，移至排除列表；新增 Qwen4 Max 不表示两者为同一型号'},
+    {fam:'GPT', name:'GPT-6 Astra', lv:'—', y:'—', x:'—', why:'未列入 AA 当前榜单'},
+    {fam:'GPT', name:'GPT-6.1 Sol', lv:'—', y:'—', x:'—', why:'未列入 AA 当前榜单'},
+    {fam:'Qwen', name:'Qwen 3.8 Max (0902)', lv:'—', y:'—', x:'—', why:'未列入 AA 当前榜单'},
     {fam:'GPT', name:'GPT-6 Luna', lv:'low', y:10, x:'$0.01', why:'花费只显示为 $0.01（取整），不画在对数横轴上'},
     {fam:'GPT', name:'GPT-6 Luna', lv:'non-reasoning', y:9, x:'$0.07', why:'非推理模式，本图只画推理档位'},
     {fam:'GPT', name:'GPT-6.1 Terra', lv:'non-reasoning', y:30, x:'$0.23', why:'非推理模式，本图只画推理档位'},
-    {fam:'Gemini', name:'Gemini 3.8 Flash', lv:'low', y:22, x:'未列出', why:'页面无花费数据'},
+    {fam:'Gemini', name:'Gemini 3.8 Flash', lv:'low', y:22, x:'未列出', why:'AA 标记为弃用，该档未列花费'},
+    {fam:'Gemini', name:'Gemini 3.8 Flash', lv:'medium', y:30, x:2.61, why:'AA 标记为弃用'},
+    {fam:'Gemini', name:'Gemini 3.8 Flash', lv:'high', y:31, x:3.02, why:'AA 标记为弃用'},
     {fam:'DeepSeek', name:'DeepSeek V4.1 Flash 1017', lv:'non-reasoning', y:19, x:'$0.43', why:'非推理模式，本图只画推理档位'},
-    {fam:'Claude', name:'Claude Fable 5.1', lv:'—', y:'—', x:'—', why:'2026-11-10 起 AA 排行榜不再列出（由 Fable 5.2 取代），各档位数据无法再核对，已移出图表'},
+    {fam:'Claude', name:'Claude Fable 5.1', lv:'—', y:'—', x:'—', why:'未列入 AA 当前榜单'},
     {fam:'Muse', name:'Muse Wonder Full (Max)', lv:'max', y:50, x:'未列出', why:'AA 页面未给出花费，无法放在对数横轴上；虚线：评分与实际表现存在差异'},
-    {fam:'Kimi', name:'Kimi K3', lv:'—', y:'—', x:'—', why:'AA 已标为弃用；改用智力指数 v5.0 后暂无评分，已移出图表'}
+    {fam:'Kimi', name:'Kimi K3', lv:'—', y:'—', x:'—', why:'AA 标记为弃用'}
   ];
 
   var THEME = {};
@@ -634,7 +634,7 @@ function smallPng(canvas, done){
   }
   // 所有型号的所有档位混排，按智力从高到低（同分按花费从低到高）；只保留智力 ≥ BAR_MIN 的档位
   // 颜色深浅按该档位在本型号内的名次：最高档最深
-  var BAR_MIN = 35;
+  var BAR_MIN = 40;
   var SHADE = [1, 0.78, 0.62, 0.5, 0.4];
   var BARS = [];
   SERIES.forEach(function(s){
@@ -674,6 +674,7 @@ function smallPng(canvas, done){
         borderColor:BARS.map(function(b){ return b ? barColor(b) : 'transparent'; }),
         borderWidth:1,
         borderRadius:2,
+        base:BAR_MIN - 1,
         barPercentage:0.9, categoryPercentage:0.9
       }]
     },
@@ -732,20 +733,22 @@ function smallPng(canvas, done){
   }
 
   var VENDOR_NAME = {Claude:'Anthropic', GPT:'OpenAI', Gemini:'Google', GLM:'智谱（Zhipu）', DeepSeek:'DeepSeek', Kimi:'月之暗面（Moonshot）', Muse:'Meta（Muse）', Grok:'xAI（Grok）', Qwen:'阿里巴巴（Qwen）', MiMo:'小米（MiMo）', Step:'阶跃星辰（StepFun）', MiniMax:'MiniMax（稀宇）', Hy:'腾讯（Hy）'};
-  // 已移出图表、只在详细数据表里保留一行说明的型号
+  // 已移出图表、仅在明细保留历史记录的型号
   var REMOVED = [
-    {name:'GPT-6 Astra', fam:'GPT', color:'#897f73', pts:[]},
-    {name:'GPT-6.1 Sol', fam:'GPT', color:'#897f73', pts:[]},
-    {name:'Qwen 3.8 Max (0902)', fam:'Qwen', color:'#14b8a6', pts:[]},
-    {name:'Kimi K3', fam:'Kimi', color:'#7f77dd', pts:[]},
-    {name:'Claude Fable 5.1', fam:'Claude', color:'#155e75', pts:[]}
+    {name:'GPT-6 Astra', fam:'GPT', pts:[]},
+    {name:'GPT-6.1 Sol', fam:'GPT', pts:[]},
+    {name:'Gemini 3.8 Flash', fam:'Gemini', pts:[]},
+    {name:'Qwen 3.8 Max (0902)', fam:'Qwen', pts:[]},
+    {name:'Kimi K3', fam:'Kimi', pts:[]},
+    {name:'Claude Fable 5.1', fam:'Claude', pts:[]}
   ];
+  var tableModels = SERIES.concat(REMOVED);
   var tbody = document.getElementById('rows');
   var vendors = [];
-  SERIES.forEach(function(s){ if (vendors.indexOf(s.fam) === -1) vendors.push(s.fam); });
+  tableModels.forEach(function(s){ if (vendors.indexOf(s.fam) === -1) vendors.push(s.fam); });
 
   vendors.forEach(function(fam){
-    var groups = SERIES.concat(REMOVED).filter(function(s){ return s.fam === fam; }).map(function(s){
+    var groups = tableModels.filter(function(s){ return s.fam === fam; }).map(function(s){
       var inc = s.pts.slice().sort(function(a, b){ return RANK[a[2]] - RANK[b[2]]; }).map(function(p){
         return {lv:p[2], y:p[1], x:p[0], incl:true, note:s.note};
       });
@@ -774,7 +777,7 @@ function smallPng(canvas, done){
           mt.rowSpan = g.rows.length;
           var dot = document.createElement('span');
           dot.className = 'dot';
-          dot.style.background = g.model.color;
+          dot.style.background = g.model.color || 'var(--muted)';
           mt.appendChild(dot);
           mt.appendChild(document.createTextNode(g.model.name));
           tr.appendChild(mt);

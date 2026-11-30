@@ -159,15 +159,15 @@ ul.notes li{margin-bottom:6px}
 
   <section id="part-stats">
   <h2>订阅额度置信度</h2>
-  <p class="lead"><a href="https://realapipricing.com/">Real API Pricing</a> 2026-11-10 数据，仅收录中、高置信度条目。两款 $10 套餐仅列 DeepSeek 模型。</p>
+  <p class="lead"><a href="https://realapipricing.com/">Real API Pricing</a> 2026-11-25 快照，仅收录中、高置信度条目。两款 $10 套餐仅列 DeepSeek 模型。</p>
   <div class="tablewrap"><table id="stats"><thead><tr>
     <th>套餐</th><th class="num">月费</th><th class="num">收录模型</th><th class="num">高置信</th><th class="num">中置信</th><th class="num">可用量范围<br><span style="font-weight:400;color:var(--sec)">实际档位</span></th><th class="num">折算到 $20</th>
   </tr></thead><tbody>
       <tr><td class="nw"><b>Claude Pro</b></td><td class="num">$20</td><td class="num">4</td><td class="num">2</td><td class="num">2</td><td class="num">7.82–64.73</td><td class="num">7.82–64.73</td></tr>
       <tr><td class="nw"><b>ChatGPT Plus</b></td><td class="num">$20</td><td class="num">8</td><td class="num">5</td><td class="num">3</td><td class="num">1.59–92.03</td><td class="num">1.59–92.03</td></tr>
-      <tr><td class="nw"><b>Command Code GOAT</b></td><td class="num">$10</td><td class="num">6</td><td class="num">0</td><td class="num">6</td><td class="num">2.57–72.46</td><td class="num">5.15–144.93</td></tr>
+      <tr><td class="nw"><b>Command Code GOAT</b></td><td class="num">$10</td><td class="num">7</td><td class="num">0</td><td class="num">7</td><td class="num">1.29–72.46</td><td class="num">2.59–144.93</td></tr>
       <tr><td class="nw"><b>OpenCode Go</b></td><td class="num">$10</td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">3.14–103.52</td><td class="num">6.28–207.04</td></tr>
-      <tr class="first"><td class="nw"><b>合计</b></td><td class="num">—</td><td class="num">20</td><td class="num">7</td><td class="num">13</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr class="first"><td class="nw"><b>合计</b></td><td class="num">—</td><td class="num">21</td><td class="num">7</td><td class="num">14</td><td class="num">—</td><td class="num">—</td></tr>
   </tbody></table></div>
 
   </section>
@@ -200,7 +200,7 @@ ul.notes li{margin-bottom:6px}
   <section id="part-notes">
   <h2>数据说明</h2>
   <div class="notes-sec"><ul class="notes">
-    <li>四款美元订阅采用 2026-11-10 数据，其余用量整理于 2026-11-01。价格采用常规月费，促销及可用模型以套餐官网为准。</li>
+    <li>四款美元订阅采用 Real API Pricing 2026-11-25 快照，其余官网文档与第三方测算于 2026-11-30 核对。价格采用常规月费，促销及可用模型以套餐官网为准。</li>
     <li>实际用量受缓存率、任务和额度窗口影响。Qoder 依据每次请求的积分消耗估算，Kimi 依据 Wokey 的窗口用量估算。</li>
   </ul></div>
   </section>
@@ -224,7 +224,7 @@ function smallPng(canvas, done){
 </script>
 <script>
 (function(){
-  var FX = 6.7128, FX_DATE = '2026-11-19';
+  var FX = 6.7080, FX_DATE = '2026-11-30';
   var USD = 20, BUDGET = USD * FX, BUDGET_YUAN = '¥' + BUDGET.toFixed(2);
   var LOGOS = {"Claude": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTkxOTE5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkFudGhyb3BpYzwvdGl0bGU+PHBhdGggZD0iTTEzLjgyNyAzLjUyaDMuNjAzTDI0IDIwaC0zLjYwM2wtNi41Ny0xNi40OHptLTcuMjU4IDBoMy43NjdMMTYuOTA2IDIwaC0zLjY3NGwtMS4zNDMtMy40NjFINS4wMTdsLTEuMzQ0IDMuNDZIMEw2LjU3IDMuNTIyem00LjEzMiA5Ljk1OUw4LjQ1MyA3LjY4NyA2LjIwNSAxMy40OEgxMC43eiI+PC9wYXRoPjwvc3ZnPg==", "GPT": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTkxOTE5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPk9wZW5BSTwvdGl0bGU+PHBhdGggZD0iTTkuMjA1IDguNjU4di0yLjI2YzAtLjE5LjA3Mi0uMzMzLjIzOC0uNDI4bDQuNTQzLTIuNjE2Yy42MTktLjM1NyAxLjM1Ni0uNTIzIDIuMTE3LS41MjMgMi44NTQgMCA0LjY2MiAyLjIxMiA0LjY2MiA0LjU2NiAwIC4xNjcgMCAuMzU3LS4wMjQuNTQ3bC00LjcxLTIuNzU5YS43OTcuNzk3IDAgMDAtLjg1NiAwbC01Ljk3IDMuNDczem0xMC42MDkgOC44VjEyLjA2YzAtLjMzMy0uMTQzLS41Ny0uNDI5LS43MzdsLTUuOTctMy40NzMgMS45NS0xLjExOGEuNDMzLjQzMyAwIDAxLjQ3NiAwbDQuNTQzIDIuNjE3YzEuMzA5Ljc2IDIuMTg5IDIuMzc4IDIuMTg5IDMuOTQ4IDAgMS44MDgtMS4wNyAzLjQ3My0yLjc2IDQuMTYzek03LjgwMiAxMi43MDNsLTEuOTUtMS4xNDJjLS4xNjctLjA5NS0uMjM5LS4yMzgtLjIzOS0uNDI4VjUuODk5YzAtMi41NDUgMS45NS00LjQ3MiA0LjU5MS00LjQ3MiAxIDAgMS45MjcuMzMzIDIuNzEyLjkyOEw4LjIzIDUuMDY3Yy0uMjg1LjE2Ni0uNDI4LjQwNC0uNDI4LjczN3Y2Ljg5OHpNMTIgMTUuMTI4bC0yLjc5NS0xLjU3di0zLjMzTDEyIDguNjU4bDIuNzk1IDEuNTd2My4zM0wxMiAxNS4xMjh6bTEuNzk2IDcuMjNjLTEgMC0xLjkyNy0uMzMyLTIuNzEyLS45MjdsNC42ODYtMi43MTJjLjI4NS0uMTY2LjQyOC0uNDA0LjQyOC0uNzM3di02Ljg5OGwxLjk3NCAxLjE0MmMuMTY3LjA5NS4yMzguMjM4LjIzOC40Mjh2NS4yMzNjMCAyLjU0NS0xLjk3NCA0LjQ3Mi00LjYxNCA0LjQ3MnptLTUuNjM3LTUuMzAzbC00LjU0NC0yLjYxN2MtMS4zMDgtLjc2MS0yLjE4OC0yLjM3OC0yLjE4OC0zLjk0OEE0LjQ4MiA0LjQ4MiAwIDAxNC4yMSA2LjMyN3Y1LjQyM2MwIC4zMzMuMTQzLjU3MS40MjguNzM4bDUuOTQ3IDMuNDQ5LTEuOTUgMS4xMThhLjQzMi40MzIgMCAwMS0uNDc2IDB6bS0uMjYyIDMuOWMtMi42ODggMC00LjY2Mi0yLjAyMS00LjY2Mi00LjUxOSAwLS4xOS4wMjQtLjM4LjA0Ny0uNTdsNC42ODYgMi43MWMuMjg2LjE2Ny41NzEuMTY3Ljg1NiAwbDUuOTctMy40NDh2Mi4yNmMwIC4xOS0uMDcuMzMzLS4yMzcuNDI4bC00LjU0MyAyLjYxNmMtLjYxOS4zNTctMS4zNTYuNTIzLTIuMTE3LjUyM3ptNS44OTkgMi44M2E1Ljk0NyA1Ljk0NyAwIDAwNS44MjctNC43NTZDMjIuMjg3IDE4LjMzOSAyNCAxNS44NCAyNCAxMy4yOTZjMC0xLjY2NS0uNzEzLTMuMjgyLTEuOTk4LTQuNDQ4LjExOS0uNS4xOS0uOTk5LjE5LTEuNDk4IDAtMy40MDEtMi43NTktNS45NDctNS45NDYtNS45NDctLjY0MiAwLTEuMjYuMDk1LTEuODguMzFBNS45NjIgNS45NjIgMCAwMDEwLjIwNSAwYTUuOTQ3IDUuOTQ3IDAgMDAtNS44MjcgNC43NTdDMS43MTMgNS40NDcgMCA3Ljk0NSAwIDEwLjQ5YzAgMS42NjYuNzEzIDMuMjgzIDEuOTk4IDQuNDQ4LS4xMTkuNS0uMTkgMS0uMTkgMS40OTkgMCAzLjQwMSAyLjc1OSA1Ljk0NiA1Ljk0NiA1Ljk0Ni42NDIgMCAxLjI2LS4wOTUgMS44OC0uMzA5YTUuOTYgNS45NiAwIDAwNC4xNjIgMS43MTN6Ij48L3BhdGg+PC9zdmc+", "GLM": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjI0IiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5aaGlwdTwvdGl0bGU+PHBhdGggZD0iTTExLjk5MSAyMy41MDNhLjI0LjI0IDAgMDAtLjI0NC4yNDguMjQuMjQgMCAwMC4yNDQuMjQ5LjI0LjI0IDAgMDAuMjQ1LS4yNDkuMjQuMjQgMCAwMC0uMjItLjI0N2wtLjAyNS0uMDAxek05LjY3MSA1LjM2NWExLjY5NyAxLjY5NyAwIDAxMS4wOTkgMi4xMzJsLS4wNzEuMTcyLS4wMTYuMDQtLjAxOC4wNTRjLS4wNy4xNi0uMTA0LjMyLS4xMDQuNDk4LS4wMzUuNzEuNDcgMS4yNzkgMS4xODYgMS4zMTRoLjM2NmMxLjMwOS4wNTMgMi4zMzggMS4xNzMgMi4yODYgMi41MjMtLjA1MiAxLjMzMi0xLjE1MiAyLjM4LTIuNDc4IDIuMzI3aC0uMTc0Yy0uNzE1LjAxOC0xLjI3NC42NC0xLjIzOSAxLjM2OCAwIC4xMjQuMDE4LjIzLjA1My4zMzcuMjA5LjM3My41NC42NTguOTYuOC43NS4yMyAxLjUxNy0uMTI1IDEuOS0uNzgybC4wMTgtLjAzNWMuNDAyLS42NCAxLjE3LS45NiAxLjkyLS43MTEuODU0LjI4NCAxLjM3OCAxLjIyNiAxLjA5OSAyLjE2N2ExLjY2MSAxLjY2MSAwIDAxLTIuMDc3IDEuMTAyIDEuNzExIDEuNzExIDAgMDEtLjkwNy0uNzExbC0uMDE3LS4wMzVjLS4yLS4zMjMtLjQ2My0uNTgtLjg1MS0uNzExbC0uMDU2LS4wMThhMS42NDYgMS42NDYgMCAwMC0xLjk1NC43NDYgMS42NiAxLjY2IDAgMDEtMS4wNjUuNzY0IDEuNjc3IDEuNjc3IDAgMDEtMS45ODktMS4yNzljLS4yMDktLjkwNi4zMzItMS44MyAxLjI1Ny0yLjA0M2ExLjUxIDEuNTEgMCAwMS4yOTYtLjAzNWguMDE4Yy42OC0uMDcxIDEuMTUxLS42MjIgMS4xMTYtMS4zMzNhMS4zMDcgMS4zMDcgMCAwMC0uMjI3LS42OTMgMi41MTUgMi41MTUgMCAwMS0uMzY2LTEuNDAzIDIuMzkgMi4zOSAwIDAxLjM2Ni0xLjIwOGMuMTQtLjE5NS4yMS0uNDQ0LjIyNy0uNjkzLjAxOC0uNzEtLjUwNi0xLjI2MS0xLjE4Ni0xLjMzMmwtLjA3LS4wMThhMS40MyAxLjQzIDAgMDEtLjI5OS0uMDdsLS4wNS0uMDE5YTEuNyAxLjcgMCAwMS0xLjA0Ny0yLjExNCAxLjY4IDEuNjggMCAwMTIuMDk0LTEuMTAxem0tNS41NzUgMTAuMTFjLjI2LS4yNjQuNjM5LS4zNjcuOTk0LS4yNy4zNTUuMDk2LjYzMy4zNzkuNzI4Ljc0LjA5NS4zNjItLjAwNy43NDgtLjI2NyAxLjAxMy0uNDAyLjQxLTEuMDUzLjQxLTEuNDU1IDBhMS4wNjIgMS4wNjIgMCAwMTAtMS40ODJ6bTE0Ljg0NS0uMjk0Yy4zNTktLjA5LjczOC4wMjQuOTkyLjI5Ny4yNTQuMjc0LjM0NC42NjUuMjM3IDEuMDI1LS4xMDcuMzYtLjM5Ni42MzQtLjc1Ni43MTgtLjU1MS4xMjgtMS4xLS4yMi0xLjIzLS43ODFhMS4wNSAxLjA1IDAgMDEuNzU3LTEuMjZ6bS0uMDY0LTQuMzljLjMxNC4zMi40OS43NTMuNDkgMS4yMDYgMCAuNDUyLS4xNzYuODg2LS40OSAxLjIwNi0uMzE1LjMyLS43NC41LTEuMTg1LjUtLjQ0NCAwLS44Ny0uMTgtMS4xODQtLjVhMS43MjcgMS43MjcgMCAwMTAtMi40MTIgMS42NTQgMS42NTQgMCAwMTIuMzY5IDB6bS0xMS4yNDMuMTYzYy4zNjQuNDg0LjQ0NyAxLjEyOC4yMTggMS42OTFhMS42NjUgMS42NjUgMCAwMS0yLjE4OC45MjNjLS44NTUtLjM2LTEuMjYtMS4zNTgtLjkwNy0yLjIyOGExLjY4IDEuNjggMCAwMTEuMzMtMS4wMzhjLjU5My0uMDggMS4xODMuMTY5IDEuNTQ3LjY1MnptMTEuNTQ1LTQuMjIxYy4zNjggMCAuNzA4LjIuODkyLjUyNC4xODQuMzI0LjE4NC43MjQgMCAxLjA0OGExLjAyNiAxLjAyNiAwIDAxLS44OTIuNTI0Yy0uNTY4IDAtMS4wMy0uNDctMS4wMy0xLjA0OCAwLS41NzkuNDYyLTEuMDQ4IDEuMDMtMS4wNDh6bS0xNC4zNTggMGMuMzY4IDAgLjcwNy4yLjg5MS41MjQuMTg0LjMyNC4xODQuNzI0IDAgMS4wNDhhMS4wMjYgMS4wMjYgMCAwMS0uODkxLjUyNGMtLjU2OSAwLTEuMDMtLjQ3LTEuMDMtMS4wNDggMC0uNTc5LjQ2MS0xLjA0OCAxLjAzLTEuMDQ4em0xMC4wMzEtMS40NzVjLjkyNSAwIDEuNjc1Ljc2NCAxLjY3NSAxLjcwNnMtLjc1IDEuNzA1LTEuNjc1IDEuNzA1LTEuNjc0LS43NjMtMS42NzQtMS43MDVjMC0uOTQyLjc1LTEuNzA2IDEuNjc0LTEuNzA2em0tMi42MjYtLjY4NGMuMzYyLS4wODIuNjUzLS4zNTYuNzYxLS43MThhMS4wNjIgMS4wNjIgMCAwMC0uMjM4LTEuMDI4IDEuMDE3IDEuMDE3IDAgMDAtLjk5Ni0uMjk0Yy0uNTQ3LjE0LS44ODEuNy0uNzUyIDEuMjU3LjEzLjU1OC42NzUuOTA3IDEuMjI1Ljc4M3ptMCAxNi44NzZjLjM1OS0uMDg3LjY0NC0uMzYuNzUtLjcyYTEuMDYyIDEuMDYyIDAgMDAtLjIzNy0xLjAxOSAxLjAxOCAxLjAxOCAwIDAwLS45ODUtLjMwMSAxLjAzNyAxLjAzNyAwIDAwLS43NjIuNzE3Yy0uMTA4LjM2MS0uMDE3Ljc1NC4yMzkgMS4wMjguMjQ1LjI2My42MDYuMzc3Ljk1My4zMDVsLjA0My0uMDF6TTE3LjE5IDMuNWEuNjMxLjYzMSAwIDAwLjYyOC0uNjRjMC0uMzU1LS4yNzktLjY0LS42MjgtLjY0YS42MzEuNjMxIDAgMDAtLjYyOC42NGMwIC4zNTUuMjguNjQuNjI4LjY0em0tMTAuMzggMGEuNjMxLjYzMSAwIDAwLjYyOC0uNjRjMC0uMzU1LS4yOC0uNjQtLjYyOC0uNjRhLjYzMS42MzEgMCAwMC0uNjI4LjY0YzAgLjM1NS4yNzkuNjQuNjI4LjY0em0tNS4xODIgNy44NTJhLjYzMS42MzEgMCAwMC0uNjI4LjY0YzAgLjM1NC4yOC42MzkuNjI4LjYzOWEuNjMuNjMgMCAwMC42MjctLjYwNmwuMDAxLS4wMzRhLjYyLjYyIDAgMDAtLjYyOC0uNjR6bTUuMTgyIDkuMTNhLjYzMS42MzEgMCAwMC0uNjI4LjY0YzAgLjM1NS4yNzkuNjQuNjI4LjY0YS42MzEuNjMxIDAgMDAuNjI4LS42NGMwLS4zNTUtLjI4LS42NC0uNjI4LS42NHptMTAuMzguMDE4YS42MzEuNjMxIDAgMDAtLjYyOC42NGMwIC4zNTUuMjguNjQuNjI4LjY0YS42MzEuNjMxIDAgMDAuNjI4LS42NGMwLS4zNTUtLjI3OS0uNjQtLjYyOC0uNjR6bTUuMTgyLTkuMTQ4YS42MzEuNjMxIDAgMDAtLjYyOC42NGMwIC4zNTQuMjc5LjYzOS42MjguNjM5YS42MzEuNjMxIDAgMDAuNjI4LS42NGMwLS4zNTUtLjI4LS42NC0uNjI4LS42NHptLS4zODQtNC45OTJhLjI0LjI0IDAgMDAuMjQ0LS4yNDkuMjQuMjQgMCAwMC0uMjQ0LS4yNDkuMjQuMjQgMCAwMC0uMjQ0LjI0OWMwIC4xNDIuMTIyLjI0OS4yNDQuMjQ5ek0xMS45OTEuNDk3YS4yNC4yNCAwIDAwLjI0NS0uMjQ4QS4yNC4yNCAwIDAwMTEuOTkgMGEuMjQuMjQgMCAwMC0uMjQ0LjI0OWMwIC4xMzMuMTA4LjIzNi4yMjMuMjQ3bC4wMjEuMDAxek0yLjAxMSA2LjM2YS4yNC4yNCAwIDAwLjI0NS0uMjQ5LjI0LjI0IDAgMDAtLjI0NC0uMjQ5LjI0LjI0IDAgMDAtLjI0NC4yNDkuMjQuMjQgMCAwMC4yNDQuMjQ5em0wIDExLjI2M2EuMjQuMjQgMCAwMC0uMjQzLjI0OC4yNC4yNCAwIDAwLjI0NC4yNDkuMjQuMjQgMCAwMC4yNDQtLjI0OS4yNTIuMjUyIDAgMDAtLjI0NC0uMjQ4em0xOS45OTUtLjAxOGEuMjQuMjQgMCAwMC0uMjQ1LjI0OC4yNC4yNCAwIDAwLjI0NS4yNS4yNC4yNCAwIDAwLjI0NC0uMjUuMjUyLjI1MiAwIDAwLS4yNDQtLjI0OHoiIGZpbGw9IiMzODU5RkYiIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg==", "DeepSeek": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjI0IiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5EZWVwU2VlazwvdGl0bGU+PHBhdGggZD0iTTIzLjc0OCA0LjQ4MmMtLjI1NC0uMTI0LS4zNjQuMTEzLS41MTIuMjM0LS4wNTEuMDM5LS4wOTQuMDktLjEzNy4xMzYtLjM3Mi4zOTctLjgwNi42NTctMS4zNzMuNjI2LS44MjktLjA0Ni0xLjUzNy4yMTQtMi4xNjMuODQ4LS4xMzMtLjc4Mi0uNTc1LTEuMjQ4LTEuMjQ3LTEuNTQ4LS4zNTItLjE1Ni0uNzA4LS4zMTEtLjk1NS0uNjUtLjE3Mi0uMjQxLS4yMTktLjUxLS4zMDUtLjc3NC0uMDU1LS4xNi0uMTEtLjMyMy0uMjkzLS4zNS0uMi0uMDMxLS4yNzguMTM2LS4zNTYuMjc2LS4zMTMuNTcyLS40MzQgMS4yMDItLjQyMiAxLjg0LjAyNyAxLjQzNi42MzMgMi41OCAxLjgzOCAzLjM5My4xMzcuMDkzLjE3Mi4xODcuMTI5LjMyMy0uMDgyLjI4LS4xOC41NTItLjI2Ni44MzMtLjA1NS4xNzktLjEzNy4yMTctLjMyOS4xNGE1LjUyNiA1LjUyNiAwIDAxLTEuNzM2LTEuMThjLS44NTctLjgyOC0xLjYzMS0xLjc0Mi0yLjU5Ny0yLjQ1OGExMS4zNjUgMTEuMzY1IDAgMDAtLjY4OS0uNDcxYy0uOTg1LS45NTcuMTMtMS43NDMuMzg4LTEuODM2LjI3LS4wOTguMDkzLS40MzItLjc3OS0uNDI4LS44NzIuMDA0LTEuNjcuMjk1LTIuNjg3LjY4NGEzLjA1NSAzLjA1NSAwIDAxLS40NjUuMTM3IDkuNTk3IDkuNTk3IDAgMDAtMi44ODMtLjEwMmMtMS44ODUuMjEtMy4zOSAxLjEwMi00LjQ5NyAyLjYyM0MuMDgyIDguNjA2LS4yMzEgMTAuNjg0LjE1MiAxMi44NWMuNDAzIDIuMjg0IDEuNTY5IDQuMTc1IDMuMzYgNS42NTMgMS44NTggMS41MzMgMy45OTcgMi4yODQgNi40MzggMi4xNCAxLjQ4Mi0uMDg1IDMuMTMzLS4yODQgNC45OTQtMS44Ni40Ny4yMzQuOTYyLjMyNyAxLjc4LjM5Ny42My4wNTkgMS4yMzYtLjAzIDEuNzA1LS4xMjguNzM1LS4xNTYuNjg0LS44MzcuNDE5LS45NjEtMi4xNTUtMS4wMDQtMS42ODItLjU5NS0yLjExMy0uOTI2IDEuMDk2LTEuMjk2IDIuNzQ2LTIuNjQyIDMuMzkyLTcuMDAzLjA1LS4zNDcuMDA3LS41NjUgMC0uODQ1LS4wMDQtLjE3LjAzNS0uMjM3LjIzLS4yNTZhNC4xNzMgNC4xNzMgMCAwMDEuNTQ1LS40NzVjMS4zOTYtLjc2MyAxLjk2LTIuMDE1IDIuMDkzLTMuNTE3LjAyLS4yMy0uMDA0LS40NjctLjI0Ny0uNTg4ek0xMS41ODEgMThjLTIuMDg5LTEuNjQyLTMuMTAyLTIuMTgzLTMuNTItMi4xNi0uMzkyLjAyNC0uMzIxLjQ3MS0uMjM1Ljc2My4wOS4yODguMjA3LjQ4Ni4zNzEuNzM5LjExNC4xNjcuMTkyLjQxNi0uMTEzLjYwMy0uNjczLjQxNi0xLjg0Mi0uMTQtMS44OTctLjE2Ny0xLjM2MS0uODAyLTIuNS0xLjg2LTMuMzAxLTMuMzA3LS43NzQtMS4zOTMtMS4yMjQtMi44ODctMS4yOTgtNC40ODItLjAyLS4zODYuMDkzLS41MjIuNDc3LS41OTJhNC42OTYgNC42OTYgMCAwMTEuNTI5LS4wMzljMi4xMzIuMzEyIDMuOTQ2IDEuMjY1IDUuNDY4IDIuNzc0Ljg2OC44NiAxLjUyNSAxLjg4NyAyLjIwMiAyLjg5MS43MiAxLjA2NiAxLjQ5NCAyLjA4MiAyLjQ4IDIuOTE0LjM0OC4yOTIuNjI1LjUxNC44OTEuNjc3LS44MDIuMDktMi4xNC4xMS0zLjA1NC0uNjE0em0xLTYuNDRhLjMwNi4zMDYgMCAwMS40MTUtLjI4Ny4zMDIuMzAyIDAgMDEuMi4yODguMzA2LjMwNiAwIDAxLS4zMS4zMDcuMzAzLjMwMyAwIDAxLS4zMDQtLjMwOHptMy4xMSAxLjU5NmMtLjIuMDgxLS4zOTkuMTUxLS41OS4xNmExLjI0NSAxLjI0NSAwIDAxLS43OTgtLjI1NGMtLjI3NC0uMjMtLjQ3LS4zNTgtLjU1Mi0uNzU4YTEuNzMgMS43MyAwIDAxLjAxNi0uNTg4Yy4wNy0uMzI3LS4wMDgtLjUzNy0uMjM5LS43MjctLjE4Ny0uMTU2LS40MjYtLjE5OS0uNjg4LS4xOTlhLjU1OS41NTkgMCAwMS0uMjU0LS4wNzhjLS4xMS0uMDU0LS4yLS4xOS0uMTE0LS4zNTguMDI4LS4wNTQuMTYtLjE4Ni4xOTItLjIxLjM1Ni0uMjAyLjc2Ny0uMTM2IDEuMTQ2LjAxNi4zNTIuMTQ0LjYxOC40MDggMS4wMDEuNzgyLjM5MS40NTEuNDYyLjU3Ni42ODUuOTE0LjE3Ni4yNjUuMzM2LjUzNy40NDUuODQ4LjA2Ny4xOTUtLjAxOS4zNTQtLjI1LjQ1MnoiIGZpbGw9IiM0RDZCRkUiPjwvcGF0aD48L3N2Zz4=", "Kimi": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTkxOTE5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPktpbWk8L3RpdGxlPjxwYXRoIGQ9Ik0yMS44NDYgMGExLjkyMyAxLjkyMyAwIDExMCAzLjg0NkgyMC4xNWEuMjI2LjIyNiAwIDAxLS4yMjctLjIyNlYxLjkyM0MxOS45MjMuODYxIDIwLjc4NCAwIDIxLjg0NiAweiI+PC9wYXRoPjxwYXRoIGQ9Ik0xMS4wNjUgMTEuMTk5bDcuMjU3LTcuMmMuMTM3LS4xMzYuMDYtLjQxLS4xMTYtLjQxSDE0LjNhLjE2NC4xNjQgMCAwMC0uMTE3LjA1MWwtNy44MiA3Ljc1NmMtLjEyMi4xMi0uMzAyLjAxMy0uMzAyLS4xNzlWMy44MmMwLS4xMjctLjA4My0uMjMtLjE4NS0uMjNIMy4xODZjLS4xMDMgMC0uMTg2LjEwMy0uMTg2LjIzVjE5Ljc3YzAgLjEyOC4wODMuMjMuMTg2LjIzaDIuNjljLjEwMyAwIC4xODYtLjEwMi4xODYtLjIzdi0zLjI1YzAtLjA2OS4wMjUtLjEzNS4wNjktLjE3OGwyLjQyNC0yLjQwNmEuMTU4LjE1OCAwIDAxLjIwNS0uMDIzbDYuNDg0IDQuNzcyYTcuNjc3IDcuNjc3IDAgMDAzLjQ1MyAxLjI4M2MuMTA4LjAxMi4yLS4wOTUuMi0uMjN2LTMuMDZjMC0uMTE3LS4wNy0uMjEyLS4xNjQtLjIyN2E1LjAyOCA1LjAyOCAwIDAxLTIuMDI3LS44MDdsLTUuNjEzLTQuMDY0Yy0uMTE3LS4wNzgtLjEzMi0uMjc5LS4wMjgtLjM4MXoiPjwvcGF0aD48L3N2Zz4=", "MiMo": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTkxOTE5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPlhpYW9taU1pTW88L3RpdGxlPjxwYXRoIGQ9Ik0uOTU4IDE1LjkzNmEuNDU5LjQ1OSAwIDAxLjQ1OS40NHYyLjcyOWEuNDYuNDYgMCAwMS0uOTE4IDB2LTIuNzI5YS40NTkuNDU5IDAgMDEuNDU5LS40NHptNC44MTQtMi4wMzVhLjQ2LjQ2IDAgMDEuNTUzLjQ1djQuNzU0YS40NTguNDU4IDAgMTEtLjkxOCAwVjE1LjQ4TDMuNzQgMTcuMjAyYS40NjIuNDYyIDAgMDEtLjY1NS4wMTYuNDYyLjQ2MiAwIDAxLS4wNjUtLjA4MkwuNjI4IDE0LjY3YS40NTkuNDU5IDAgMDEuNjU4LS42MzdsMi4xMjQgMi4xODcgMi4xMjctMi4xODhhLjQ2LjQ2IDAgMDEuMjM1LS4xM3ptMi4wNjguMDA0YS40Ni40NiAwIDAxLjQ1OC40NDV2NC43NTVhLjQ2LjQ2IDAgMDEtLjQ1OC40NTguNDU5LjQ1OSAwIDAxLS40NTgtLjQ1OFYxNC4zNWEuNDU5LjQ1OSAwIDAxLjQ1OC0uNDQ1em0xLjk3MyAyLjAxNGEuNDYuNDYgMCAwMS40Ni40NTd2Mi43MjlhLjQ2LjQ2IDAgMDEtLjc4NC4zMjQuNDYuNDYgMCAwMS0uMTM0LS4zMjR2LTIuNzI5YS40Ni40NiAwIDAxLjQ1OC0uNDU4em0uMDAyLTIuMDQ1YS40NTguNDU4IDAgMDEuMzI4LjE1N2wyLjEyNyAyLjE5IDIuMTI1LTIuMTlhLjQ1OS40NTkgMCAwMS43ODQuMzE4djQuNzU2YS40Ni40NiAwIDAxLS40NTUuNDU4LjQ2LjQ2IDAgMDEtLjQ1OC0uNDU4VjE1LjQ4bC0xLjY2NyAxLjcyM2EuNDYuNDYgMCAwMS0uNjUuMDA4bC0uMDA1LS4wMDVjMC0uMDAyLS4wMDItLjAwMi0uMDA0LS4wMDNsLTIuNDU1LTIuNTM0YS40Ni40NiAwIDAxLS4wMDgtLjY2Ny40NjEuNDYxIDAgMDEuMzM4LS4xMjh6bTYuNzk3IDEuMjA2YS40Ni40NiAwIDAxLjUzLjY1MUExLjk2NiAxLjk2NiAwIDAwMTkuODEgMTguNGEuNDYyLjQ2MiAwIDAxLjYyMy4xOC40Ni40NiAwIDAxLS4xODEuNjI0IDIuODYzIDIuODYzIDAgMDEtMS4zOC4zNTNsLS4xNDItLjAwNGEyLjg4IDIuODggMCAwMS0yLjM5My00LjI2My40NjEuNDYxIDAgMDEuMjc0LS4yMXptLjg2NC0uOTMxYTIuODg0IDIuODg0IDAgMDEzLjkxNSAzLjkxNC40Ni40NiAwIDAxLS40MDIuMjRsLS4wNTctLjAwNGEuNDU4LjQ1OCAwIDAxLS4xNjQtLjA1NS40Ni40NiAwIDAxLS4xODItLjYyMiAxLjk2NyAxLjk2NyAwIDAwLTIuNjY5LTIuNjcuNDU5LjQ1OSAwIDExLS40NDEtLjgwM3pNOS41OSA2LjM2OGMxLjQ4MSAwIDEuNjk2IDEuMjAyIDEuNjk2IDEuNjU0djIuNjQ4aC0uOTE3di0uNDMyYy0uMjYuMzQ2LS43OTIuNTM1LTEuMzYuNTM1LS4xMzMgMC0xLjI4OS0uMDMtMS4zODQtMS4xMzYtLjA4Mi0uOTMyLjY3NS0xLjYxIDIuMDUzLTEuNjFoLjY5MWMwLS41NjMtLjM2Ny0uODg2LS45ODMtLjg4Ni0uNDQuMDEzLS44NjQuMTc0LTEuMi40NThsLS4zNi0uNjY0Yy40ODQtLjM3OSAxLjAxMi0uNTY3IDEuNzY0LS41Njd6bTQuNDI3LjFjMS4yNjMgMCAyLjA4Mi45NyAyLjA4MyAyLjE1IDAgMS4xODEtLjgyNCAyLjE1NC0yLjA4MyAyLjE1NC0xLjI2IDAtMi4wODQtLjk3Mi0yLjA4NC0yLjE1MiAwLTEuMTguODItMi4xNTMgMi4wODQtMi4xNTN6bTYuODAxLjAxNWMuNjggMCAxLjIwMi40NjUgMS4xOTcgMS41NDh2Mi42NDJIMjEuMVY4LjI5YzAtLjMxMi0uMDAyLS45OC0uNjMtLjk4cy0uNjI4LjY2Ny0uNjI4LjgzOHYyLjUyNGgtLjg5VjguMTQ4YzAtLjE3LS4wMDEtLjgzOC0uNjMtLjgzOC0uNjI4IDAtLjYyOC42NjgtLjYyOC45OHYyLjM4M2gtLjkxN3YtNC4wM2guOTE3VjdhMS4yMiAxLjIyIDAgMDEuOTQ3LS41MTZjLjM5OCAwIC43Ni4xOTMuOTgyLjY4NmExLjMyMSAxLjMyMSAwIDAxMS4xOTUtLjY4NnptLTE4LjA5My44NzJsMS40NTctMS43NzJINS4zMkwzLjMxMSA4LjA3bDIuMTQgMi42MDJINC4yNEwyLjcyNSA4Ljc5NiAxLjIxIDEwLjY3MkgwTDIuMTM4IDguMDcuMTMgNS41ODNoMS4xMzhsMS40NTggMS43NzJ6bTQuMTQ5IDMuMzE3aC0uOTE2VjYuNjQ0aC45MTZ2NC4wMjh6bTE2Ljk5IDBoLS45MTZWNi42NDRoLjkxNnY0LjAyOHpNOS45MjUgOC43MWMtMS4wNTUgMC0xLjM1OS40MTItMS4zMjYuNzQyLjAzMi4zMjkuMzI0LjUzNy43NTcuNTM3YTEuMDEzIDEuMDEzIDAgMDAxLjAxNC0uOTY4bC4wMDItLjMxaC0uNDQ3ek0xNC4wMTggNy4zYy0uNjYzIDAtMS4xODQuNDg3LTEuMTg0IDEuMzIgMCAuODMyLjUyIDEuMzIgMS4xODQgMS4zMi42NjIgMCAxLjE4Mi0uNDkgMS4xODItMS4zMiAwLS44MzItLjUyLTEuMzItMS4xODItMS4zMnpNNi40MTcgNS4wMDFhLjU2OC41NjggMCAwMS41ODcuNTgyLjU4OC41ODggMCAwMS0xLjE3NSAwQS41Ny41NyAwIDAxNi40MTcgNXptMTYuOTkxIDBhLjU3LjU3IDAgMDEuNTkyLjU4Mi41ODguNTg4IDAgMDEtMS4xNzQgMCAuNTcuNTcgMCAwMS4zNTctLjU0Mi41NzIuNTcyIDAgMDEuMjI1LS4wNHoiPjwvcGF0aD48L3N2Zz4="};
 
@@ -265,12 +265,14 @@ function smallPng(canvas, done){
   };
 
   function qoderRows(c, plan){
-    var k = c / 2000, a = qoder(c, 0.5), g = qoder(c, 0.8), l = qoder(c, 0.1);
+    var k = c / 2000, au = qoder(c, 0.3), q4 = qoder(c, 0.4), a = qoder(c, 0.5), g = qoder(c, 0.8), l = qoder(c, 0.1);
     return [
-      {m:'Auto、Qwen3.8-Max（0.5×）', aa:34, kind:'est', badge:'本页估算', lo:a[0], hi:a[1], est:1, why:c+' Credits ÷ 每次 3–4 Credits × 5 万 token（'+L.qfaq+'，'+L.qhelp+'）。'},
+      {m:'Auto（0.3×）', kind:'est', badge:'本页估算', lo:au[0], hi:au[1], est:1, why:c+' Credits 按 0.5× 基准（每次 3–4 Credits × 5 万 token，'+L.qfaq+'，'+L.qhelp+'）再 × 0.5 ÷ 0.3（2026-11-18 下调系数，'+L.qsel+'）。'},
+      {m:'Qwen4-Max（0.4×）', aa:43, kind:'est', badge:'本页估算', lo:q4[0], hi:q4[1], est:1, why:'按 0.5× 基准 × 0.5 ÷ 0.4，系数见'+L.qsel+'。'},
+      {m:'Qwen3.8-Max（0.5×）', aa:34, kind:'est', badge:'本页估算', lo:a[0], hi:a[1], est:1, why:c+' Credits ÷ 每次 3–4 Credits × 5 万 token（'+L.qfaq+'，'+L.qhelp+'）。'},
       {m:'GLM-5.3（0.8×）', aa:32, kind:'est', badge:'本页估算', lo:g[0], hi:g[1], est:1, why:'上一行 × 0.5 ÷ 0.8，系数见'+L.qsel+'。官方说系数只是相对参考，不是抵扣依据。'},
       {m:'GLM-5.3（0.8×）', kind:'thi', badge:'CSDN 估算（主力模型）', lo:0.2*k, hi:1/3*k, est:1, fresh:(0.006*k).toFixed(3)+'–'+(0.01*k).toFixed(3), why:c+' Credits × 300–500 token（'+L.qcsdn+'）÷ 3%。'},
-      {m:'GLM-5.3-Flash（0.1×）', kind:'est', badge:'本页估算', lo:l[0], hi:l[1], est:1, why:'第一行 × 0.5 ÷ 0.1。'},
+      {m:'GLM-5.3-Flash（0.1×）', kind:'est', badge:'本页估算', lo:l[0], hi:l[1], est:1, why:'0.5× 基准 × 0.5 ÷ 0.1。'},
       {m:'GLM-5.3-Flash（0.1×）', kind:'thi', badge:'CSDN 估算（轻量模型）', lo:0.4*k, hi:0.6*k, est:1, fresh:(0.012*k).toFixed(3)+'–'+(0.018*k).toFixed(3), why:c+' Credits × 600–900 token（'+L.qcsdn+'）÷ 3%。'}
     ];
   }
@@ -278,7 +280,7 @@ function smallPng(canvas, done){
   var V = [
     {id:"claude", name:"Claude Pro", tier:"$20 / 月", price:20, cur:'USD', logo:"Claude", color:"--c-claude", rows:[
       {m:"Sonnet 5", kind:"thi", badge:"realapipricing.com 推算 · 中", lo:64.725, why:"由同套餐 Opus 5 的 25.89 亿 × 2.5 推算；基准是两个 Pro 账号 09-14~09-22 的轮询实测。中置信。"},
-      {m:"Opus 5.5", aa:58, kind:"mea", badge:"NTRYourWaifu 轮询 · 高", lo:30.46, fresh:"0.94", why:"两个 Pro 账号轮询 /api/oauth/usage，Opus 5.5 ≥95% 区段 13.97 亿 raw token 对应周 +183pp，合并Real API Pricing 的 11-07 满窗读数。高置信（realapipricing.com 2026-11-10，旧值 30.54 亿）。"},
+      {m:"Opus 5.5", aa:59, kind:"mea", badge:"NTRYourWaifu 轮询 · 高", lo:30.46, fresh:"0.94", why:"两个 Pro 账号轮询 /api/oauth/usage，Opus 5.5 ≥95% 区段 13.97 亿 raw token 对应周 +183pp，合并Real API Pricing 的 11-07 满窗读数。高置信（realapipricing.com 2026-11-10，旧值 30.54 亿）。"},
       {m:"Opus 5", kind:"mea", badge:"NTRYourWaifu 轮询 · 高", lo:25.89, why:"两个 Pro 账号 09-14~09-22 轮询，Opus 5 共 10.22 亿 raw token = 周 +148pp。高置信。"},
       {m:"Fable 5.2", aa:65, kind:"mea", badge:"Real API Pricing · Claude Code 样本 · 中", lo:7.82, why:"Real API Pricing 的 Claude Code 44 次调用，同一 5 小时窗 15%→64%、同一周条 22%→29%。中置信（2026-11-09 新发布模型）。"}
     ]},
@@ -298,17 +300,20 @@ function smallPng(canvas, done){
       {m:"V4.1 Flash Fast", kind:"off", badge:"commandcode.ai · 中", lo:26.762, why:"官方额度与分项价格，按标准负载折算。"},
       {m:"V4 Flash Vision Exp", kind:"off", badge:"commandcode.ai · 中", lo:20.704, why:"官方额度与分项价格，按标准负载折算。"},
       {m:"V4 Pro", kind:"off", badge:"commandcode.ai · 中", lo:4.189, why:"官方额度与分项价格，按标准负载折算。"},
-      {m:"V4 Flash Fast", kind:"off", badge:"commandcode.ai · 中", lo:2.574, why:"官方额度与分项价格，按标准负载折算。"}
+      {m:"V4 Flash Fast", kind:"off", badge:"commandcode.ai · 中", lo:2.574, why:"官方额度与分项价格，按标准负载折算。"},
+      {m:"V4.1 Flash Ultrafast", kind:"off", badge:"commandcode.ai · 中", lo:1.294, why:"官方额度与分项价格，按标准负载折算（2026-11-07）。"}
     ]},
     {id:"oc", name:"OpenCode Go", tier:"$10 / 月", price:10, cur:'USD', color:"--c-oc", rows:[
       {m:"V4.1 Flash", aa:32, kind:"off", badge:"opencode.ai · 中", lo:103.52, why:"官方 Go 档用量表，按标准负载折算。"},
       {m:"V4 Pro", kind:"off", badge:"opencode.ai · 中", lo:3.142, why:"官方 Go 档用量表，按标准负载折算。"}
     ]},
     {id:'glm', name:'GLM Coding Lite', tier:'¥118 / 月', price:118, cur:'CNY', logo:'GLM', color:'--c-glm', rows:[
+      {m:'GLM-5.4', kind:'off', badge:'官方系数计算', lo:glm(1.1,4.6,16), hi:glm(1.1,4.6,16)*2, lab:['高峰','低谷'], fresh:'0.87–1.74', why:'2026-11-23 发布；每周 10000 积分，系数 缓存 1.1 / 输入 4.6 / 输出 16，低谷按 50% 抵扣（'+L.glm+'）。'},
+      {m:'GLM-5.4', kind:'thi', badge:'codingplan.fyi 估算', lo:2.97, hi:5.93, lab:['高峰','低谷'], why:'95% 缓存、0.5% 输出（<a href="https://www.codingplan.fyi/platforms/zhipu/">codingplan.fyi</a>，2026-11-26 记录）。'},
       {m:'GLM-5.3', aa:32, kind:'off', badge:'官方系数计算', lo:glm(1.7,6.9,24), hi:glm(1.7,6.9,24)*2, lab:['高峰','低谷'], fresh:'0.58–1.16', why:'每周 10000 积分，系数 缓存 1.7 / 输入 6.9 / 输出 24，低谷按 50% 抵扣（'+L.glm+'）。'},
       {m:'GLM-5.3', kind:'thi', badge:'codingplan.fyi 估算', lo:1.93, hi:3.86, lab:['高峰','低谷'], why:'95% 缓存、0.5% 输出（<a href="https://www.codingplan.fyi/platforms/zhipu/">codingplan.fyi</a>）。real-api-pricing 用 97% 缓存，结果与官方系数计算相同。'},
-      {m:'GLM-5.3-Flash', kind:'off', badge:'官方系数计算', lo:glm(0.56,2.3,8), hi:glm(0.56,2.3,8)*2, lab:['高峰','低谷'], fresh:'1.74–3.48', why:'系数 0.56 / 2.3 / 8（'+L.glm+'）。'},
-      {m:'GLM-5.3-Flash', kind:'thi', badge:'codingplan.fyi 估算', lo:5.85, hi:11.7, lab:['高峰','低谷'], why:'同上，95% 缓存。'}
+      {m:'GLM-5.3-Flash', kind:'off', badge:'官方系数计算（五折期）', lo:glm(0.28,1.15,4), hi:glm(0.28,1.15,4)*2, lab:['高峰','低谷'], fresh:'3.48–6.96', why:'11-24 至 12-24 抵扣五折，系数 0.28 / 1.15 / 4（原 0.56 / 2.3 / 8，'+L.glm+'）。'},
+      {m:'GLM-5.3-Flash', kind:'thi', badge:'codingplan.fyi 估算（五折期）', lo:11.70, hi:23.40, lab:['高峰','低谷'], why:'同上，95% 缓存、计入五折优惠（原 5.85 / 11.70 亿）。'}
     ]},
     {id:'qoder', name:'Qoder CN 专业版', tier:'¥59 / 月，2000 Credits', price:59, cur:'CNY', color:'--c-qoder', rows:qoderRows(2000, '专业版')},
     {id:'qoderplus', name:'Qoder CN 高级版', tier:'¥169 / 月，6000 Credits，超出 $20', price:169, cur:'CNY', color:'--c-qoder', rows:qoderRows(6000, '高级版')},
@@ -319,13 +324,13 @@ function smallPng(canvas, done){
       {m:'MiMo-V2.6-Flash', kind:'thi', badge:'real-api-pricing 估算', lo:20.22, hi:25.28, lab:['日间','夜间'], why:L.rap+'，算法相同。'}
     ]},
     {id:'kimi', name:'Kimi Plus', tier:'¥99 / 月', price:99, cur:'CNY', logo:'Kimi', color:'--c-kimi', rows:[
-      {m:'K3.1-Pro 256K', aa:46, kind:'est', badge:'本页估算', lo:kimiPro[0]/2, hi:kimiPro[1]/2, est:1, why:'Pro 的估算 ÷ 2，依据官方额度倍数 Plus 2×、Pro 4×（<a href="https://www.kimi.com/membership/pricing">Kimi 价格页</a>）。这个倍数写的是 Agent 额度，Kimi Code 是否同比未确认。'},
+      {m:'K3.1-Pro 256K', aa:47, kind:'est', badge:'本页估算', lo:kimiPro[0]/2, hi:kimiPro[1]/2, est:1, why:'Pro 的估算 ÷ 2，依据官方额度倍数 Plus 2×、Pro 4×（<a href="https://www.kimi.com/membership/pricing">Kimi 价格页</a>）。这个倍数写的是 Agent 额度，Kimi Code 是否同比未确认。'},
       {m:'K3.1-Pro 256K', kind:'thi', badge:'codingplan.fyi 估算', lo:0.38, why:L.cp+'，95% 缓存。'},
-      {m:'K3', kind:'thi', badge:'codingplan.fyi 估算', lo:0.33, why:L.cp+'，95% 缓存；256K 上下文 0.65 亿。'},
+      {m:'K3', kind:'thi', badge:'codingplan.fyi 估算', lo:0.32, why:L.cp+'，95% 缓存；256K 上下文 0.65 亿。'},
       {m:'K3', kind:'mea', badge:'real-api-pricing 实测推算', lo:1.95, why:L.rap+'，由旧版 Allegretto 单日读数推算。'}
     ]},
     {id:'kimipro', name:'Kimi Pro', tier:'¥199 / 月，超出 $20', price:199, cur:'CNY', logo:'Kimi', color:'--c-kimi', rows:[
-      {m:'K3.1-Pro', aa:46, kind:'est', badge:'本页估算', lo:kimiPro[0], hi:kimiPro[1], est:1, fresh:'0.42', why:'<a href="https://wokey.ai/kimi-code-limits">Wokey</a> 19 个账号：每 5 小时 330 万未命中输入或 34.7 万输出，每月约 12.7 个窗口。缓存读取按输入的 1/10 算得下限，按免费算得上限。'},
+      {m:'K3.1-Pro', aa:47, kind:'est', badge:'本页估算', lo:kimiPro[0], hi:kimiPro[1], est:1, fresh:'0.42', why:'<a href="https://wokey.ai/kimi-code-limits">Wokey</a> 19 个账号：每 5 小时 330 万未命中输入或 34.7 万输出，每月约 12.7 个窗口。缓存读取按输入的 1/10 算得下限，按免费算得上限。'},
       {m:'K3.1-Pro', kind:'thi', badge:'codingplan.fyi 估算', lo:1.91, why:L.cp+'，95% 缓存。'},
       {m:'K3', kind:'thi', badge:'codingplan.fyi 估算', lo:1.62, why:L.cp+'，95% 缓存。'},
       {m:'K3', kind:'mea', badge:'real-api-pricing 实测推算', lo:9.73, why:L.rap+'，由旧版 Allegretto 单日读数推算。'}
@@ -339,11 +344,11 @@ function smallPng(canvas, done){
   var RULES = [
     ['Claude','Pro','$20',null,'5 小时窗口加每周上限，官方未公布 token 额度。'],
     ['ChatGPT','Plus','$20',null,'5 小时窗口加每周上限。OpenAI 只给消息数估算（每 5 小时）：GPT-6.1 Sol 15–160，Terra 35–285，GPT-6 Astra 5–45，Luna 350–3000。'],
-    ['Command Code','GOAT','$10',null,'$10 / 月含 $70 credits。官方按模型公布 allowance 与缓存 / 输入 / 输出三段价，real-api-pricing 按 97% 缓存读取折算；额度置信度中。本页按「以 DeepSeek 为准」只收 DeepSeek 模型。'],
-    ['OpenCode','Go','$10',null,'$10 / 月。官方 Go 档按模型公布 Usage 与三段价；V4.1 Flash 的额度在 2026-10-30 上调为 103.52 亿 / 月。额度置信度中。本页只收 DeepSeek 模型。'],
-    ['GLM','Lite',118,118,'2000 积分 / 5 小时，10000 积分 / 周。高峰为周一至周五 14:00–18:00，其余时间按 50% 抵扣。包年 ¥991。'],
+    ['Command Code','GOAT','$10',null,'$10 / 月含最高 $100 credits（单模型上限：DeepSeek V4.1 Flash $100、V4 Pro $20）。官方按模型公布 allowance 与缓存 / 输入 / 输出三段价，real-api-pricing 按 97% 缓存读取折算；额度置信度中。本页按「以 DeepSeek 为准」只收 DeepSeek 模型。'],
+    ['OpenCode','Go','$10',null,'$10 / 月。官方 Go 档按模型公布 Usage 与三段价（5h 上限为月度 20%、周上限 50%）；V4.1 Flash 额度 $100 / 月（103.52 亿 token）。额度置信度中。本页只收 DeepSeek 模型。'],
+    ['GLM','Lite',118,118,'2000 积分 / 5 小时，10000 积分 / 周。支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash（11-24~12-24 抵扣五折）。高峰为周一至周五 14:00–18:00，其余时间按 50% 抵扣。包年 ¥991.2。'],
     ['GLM','Pro',538,538,'12000 积分 / 5 小时，60000 积分 / 周。'],
-    ['Qoder CN','专业版',59,59,'2000 Credits / 月，不结转。官方典型消耗：Ask 约 3–4 Credits / 次，Agent 约 7–12（按 50K 上下文），约 500–667 次 Ask 或 167–286 次 Agent。资源包 ¥40 / 1000 Credits，1 个月有效。官方系数：Qwen3.8-Max 0.5×，DeepSeek-V4-Pro 0.5×，GLM-5.3 0.8×，Kimi-K3.1-Pro 1.0×，GLM-5.3-Flash、DeepSeek-Flash 0.1×。'],
+    ['Qoder CN','专业版',59,59,'2000 Credits / 月，不结转。官方典型消耗：Ask 约 3–4 Credits / 次，Agent 约 7–12（按 50K 上下文）。资源包 ¥40 / 1000 Credits，1 个月有效。2026-11-18 官方参考倍率：Auto 0.3×，Fast 0.6×，Qwen4-Max 0.4×，Qwen3.8-Max 0.5×，DeepSeek-V4-Pro 0.5×，GLM-5.3 0.8×，Kimi-K3.1-Pro 1.0×，Kimi-K2.8-Preview 0.8×，Step-5-Preview 0.3×，Qwen3.8-Flash / DeepSeek-Flash / GLM-5.3-Flash / MiniMax-M3.1-Flash 0.1×。'],
     ['Qoder CN','高级版',169,169,'6000 Credits / 月，同样不结转。约 1500–2000 次 Ask 或 500–857 次 Agent。本页 token 估算未计赠送和签到额度。'],
     ['MiMo','Lite',39,39,'41 亿 Credits / 月。'],
     ['MiMo','Standard',99,99,'110 亿 Credits / 月，用完即停。每天 0:00–8:00 消耗 × 0.8。首购 88 折。'],
@@ -356,34 +361,34 @@ function smallPng(canvas, done){
 
   var RAW = [
     ['Claude Pro','Claude',null,[
-      '<a href="https://wokey.ai/claude-usage-limits">Wokey</a> 103 账号，10-19 至 10-26：每周约 $157 API 价值（≈ $681 / 月，34 倍）；1.41 亿 token / 周，其中 83% 是缓存读取；非缓存 2360 万 / 周（输出 170 万）；5 小时窗口约 $11。',
-      '<a href="https://realapipricing.com/">realapipricing.com</a>（2026-11-10，中 / 高置信）：Opus 5.5 30.46 亿 / 月，Opus 5 25.89 亿，Sonnet 5 64.73 亿，Fable 5.2 7.82 亿。低置信的 Opus 4.8 25.89、Sonnet 5.5 61.08、Haiku 5.5 596.42 亿已剔除。',
+      '<a href="https://wokey.ai/claude-usage-limits">Wokey</a> 147 账号，11-23 至 11-30：每周约 $164 API 价值（≈ $709 / 月，35 倍）；7,412 万 token / 周（67% 缓存，非缓存 2,359 万 / 周）；5 小时窗口约 $13。',
+      '<a href="https://realapipricing.com/">realapipricing.com</a>（2026-11-25 快照，中 / 高置信）：Opus 5.5 30.46 亿 / 月，Opus 5 25.89 亿，Sonnet 5 64.73 亿，Fable 5.2 7.82 亿。低置信的 Opus 4.8 25.89、Sonnet 5.5 61.08、Haiku 5.5 596.42 亿已剔除。',
       '第三方样本：Opus 5.5 / Opus 5 来自 issue #52、#53（NTRYourWaifu，两个 Pro 账号轮询 /api/oauth/usage 的 seven_day %），Opus 5.5 另合并Real API Pricing 的 11-07 满 5 小时窗与 Reddit 满窗段；Fable 5.2 是Real API Pricing 的 Claude Code 的 44 次调用读数。Sonnet 5 为 realapipricing.com 按 Opus 5 × 2.5 的推算。',
     ]],
     ['ChatGPT Plus','GPT',null,[
-      '<a href="https://wokey.ai/coding-plan-comparison">Wokey</a> 12 账号，10-26：每周 $55（≈ $237 / 月，12 倍）；非缓存 680 万 / 周；5 小时窗口 $10。10-08 为 $92，10-19 为 $58。',
-      '<a href="https://realapipricing.com/">realapipricing.com</a>（2026-11-10，中 / 高置信）：GPT-6 Luna 92.03 亿、GPT 5.6 Luna 70.58 亿、GPT-6.1 Sol 15.16 亿、GPT 5.6 Terra 11.92 亿、GPT-6 Sol 11.0 亿、GPT 5.6 Sol 6.16 亿、GPT 5.5 4.77 亿、GPT-6 Astra 1.59 亿（每月）。',
+      '<a href="https://wokey.ai/coding-plan-comparison">Wokey</a> 41 账号，11-30：每周 $47（≈ $203 / 月，10 倍）；5 小时窗口 $7.3（10-26 为每周 $55 / 12 倍）。',
+      '<a href="https://realapipricing.com/">realapipricing.com</a>（2026-11-25 快照，中 / 高置信）：GPT-6 Luna 92.03 亿、GPT 5.6 Luna 70.58 亿、GPT-6.1 Sol 15.16 亿、GPT 5.6 Terra 11.92 亿、GPT-6 Sol 11.0 亿、GPT 5.6 Sol 6.16 亿、GPT 5.5 4.77 亿、GPT-6 Astra 1.59 亿（每月）。',
       '第三方样本：GPT-6 Luna、GPT-6 Sol、GPT-6.1 Sol 来自Real API Pricing 的 Codex（周窗增量 / 面板读数）；GPT 5.6 Luna、GPT-6 Astra 来自Real API Pricing 的 Plus 面板；GPT 5.6 Sol 来自 awesome-coding-plan 2026-07-30 实测。GPT 5.6 Terra、GPT 5.5 是 realapipricing.com 按同套餐 Sol 基准与 credits 价比的推算。',
       '<a href="https://simplemetrics.xyz/chatgpt-codex-limits-2026/">SimpleMetrics</a>：credits 费率（每百万 token，输入 / 缓存 / 输出）：Sol 50 / 2.5 / 250，Terra 25 / 1.25 / 125，Astra 250 / 25 / 1250，Luna 2.5 / 0.25 / 12.5。',
       '<a href="https://github.com/mahonzhan/awesome-coding-plan">awesome-coding-plan</a>：GPT-5.6 Sol 1.54 亿 / 周，旧模型。'
     ]],
     ['Command Code GOAT',null,'--c-cc',[
-      L.cc+'：$10 / 月 → $70 credits；官方逐模型给出 allowance 与三段价（'+L.rap+' 2026-09-30 归档）。',
-      '<a href="https://realapipricing.com/">realapipricing.com</a>（中置信，亿 token / 月，统一负载）：DeepSeek V4.1 Flash 72.464、V4 Flash 62.112、V4.1 Flash Fast 26.762、V4 Flash Vision Exp 20.704、V4 Pro 4.189、V4 Flash Fast 2.574。',
+      L.cc+'：$10 / 月 → 最高 $100 credits；官方逐模型给出 allowance 与三段价（'+L.rap+' 归档）。',
+      '<a href="https://realapipricing.com/">realapipricing.com</a>（中置信，亿 token / 月，统一负载）：DeepSeek V4.1 Flash 72.464、V4 Flash 62.112、V4.1 Flash Fast 26.762、V4 Flash Vision Exp 20.704、V4 Pro 4.189、V4 Flash Fast 2.574、V4.1 Flash Ultrafast 1.294。',
     ]],
     ['OpenCode Go',null,'--c-oc',[
-      L.oc+'：$10 / 月；官方按模型公布 Usage 与三段价（V4.1 Flash 于 2026-10-30 更新）。',
+      L.oc+'：$10 / 月；官方按模型公布 Usage 与三段价（V4.1 Flash $100/月、V4 Pro $15/月）。',
       '<a href="https://realapipricing.com/">realapipricing.com</a>（中置信，亿 token / 月，统一负载）：DeepSeek V4.1 Flash 103.52、V4 Pro 3.142。',
     ]],
     ['GLM Coding Plan','GLM',null,[
-      L.glm+'：Lite 每周 GLM-5.3 0.48–0.97 亿（95% 缓存），0.52–1.04 亿（98% 缓存）；Flash 1.46–2.92 亿（95%），1.58–3.17 亿（98%）。',
-      '<a href="https://www.codingplan.fyi/platforms/zhipu/">codingplan.fyi</a>（95% 缓存）：Lite 5 小时 0.10 / 0.19 亿；月 1.93 / 3.86 亿（周 × 4，高峰 / 低谷）。',
+      L.glm+'：Lite 每周 GLM-5.4 系数 4.6/1.1/16，GLM-5.3 0.48–0.97 亿（95% 缓存）/ 0.52–1.04 亿（98%）；GLM-5.3-Flash 11-24~12-24 抵扣五折，每周 2.92–5.84 亿（95% 缓存）/ 3.16–6.34 亿（98%）。',
+      '<a href="https://www.codingplan.fyi/platforms/zhipu/">codingplan.fyi</a>（95% 缓存，2026-11-26 记录）：Lite 月参考 GLM-5.4 2.97 / 5.93 亿、GLM-5.3 1.93 / 3.86 亿、GLM-5.3-Flash（五折）11.70 / 23.40 亿（周 × 4，高峰 / 低谷）。',
       '<a href="https://blog.csdn.net/kuyu05/article/details/163857784">CSDN</a>（90.9% 缓存）：Lite 每周 0.43–0.87 亿。作者实测 Pro 4.23 亿 / 周（94% 缓存）。',
-      L.rap+'：Lite GLM-5.3 2.06 / 4.12 亿 / 月，Flash 6.24 / 12.49 亿。'
+      L.rap+'：Lite GLM-5.3 2.06 / 4.12 亿 / 月，Flash（常规价）6.24 / 12.49 亿。'
     ]],
     ['Qoder CN',null,'--c-qoder',[
       L.qfaq+'：Editor Ask 约 3–4 Credits / 次，Agent 约 7–12。'+L.qhelp+'称这些是 50K 上下文的参考值，Agent 通常是 Ask 的 2–4 倍。',
-      L.qsel+'（相对系数，不是抵扣依据）：Auto 0.5×，Fast 0.8×，Qwen3.8-Max 0.5×，DeepSeek-V4-Pro 0.5×，GLM-5.3 0.8×，Kimi-K3.1-Pro 1.0×，Qwen3.8-Flash、DeepSeek-Flash、GLM-5.3-Flash、MiniMax-M3.1-Flash 0.1×。没有公布每 token 的 Credits。',
+      L.qsel+'（2026-11-18 更新，相对系数，不是抵扣依据）：Auto 0.3×，Fast 0.6×，Qwen4-Max 0.4×，Qwen3.8-Max 0.5×，DeepSeek-V4-Pro 0.5×，GLM-5.3 0.8×，Kimi-K3.1-Pro 1.0×，Kimi-K2.8-Preview 0.8×，Step-5-Preview 0.3×，Qwen3.8-Flash / DeepSeek-Flash / GLM-5.3-Flash / MiniMax-M3.1-Flash 0.1×。没有公布每 token 的 Credits。',
       L.qcsdn+'：1 Credit ≈ 轻量 600–900，主力 300–500，旗舰 150–250 token。',
       '<a href="https://developer.aliyun.com/article/1757177">阿里云开发者社区</a>帖子：Editor Ask 3–4 Credits / 次，Agent 7–12，Quest 约 50，写于 9 月系数调整前。Quest 约 50 Credits / 次，只见于这篇，专业版约 40 次。',
     ]],
@@ -395,9 +400,9 @@ function smallPng(canvas, done){
     ]],
     ['Kimi Code','Kimi',null,[
       '<a href="https://www.kimi.com/membership/pricing">官方价格页</a>：额度倍数 Go 基准，Plus 2×，Pro 4×，Max 14×，Ultra 28×。官方不公布 token 或积分额度，加油包价格"近似官方 API 价"。',
-      L.cp+'（95% 缓存，估算，不是实测）：Plus K3 0.33 亿 / 月，K3 256K 0.65，K2.8-Preview 0.50；Pro K3.1-Pro 1.91，K3 1.62，高速版 0.96。5 小时 = 月 ÷ 25。',
+      L.cp+'（95% 缓存，估算，不是实测）：Plus K3 0.32 亿 / 月，K3 256K 0.65，K2.8-Preview 0.99（五折）；Pro K3.1-Pro 1.91，高速版 0.95，K3 1.62，K2.8-Preview 4.96。5 小时 = 月 ÷ 25。',
       L.rap+'：Plus K3 1.95 亿，Pro 9.73 亿，Max 29.19 亿；旧版 Allegretto ¥199 19.46 亿。新版按旧版 ÷ 2 算，为 Real API Pricing 的假设。',
-      '<a href="https://wokey.ai/kimi-code-limits">Wokey</a>，K3.1 Pro：Pro 每 5 小时 330 万未命中输入或 34.7 万输出，约 12.7 个窗口 / 月；"缓存命中几乎不计"。',
+      '<a href="https://wokey.ai/kimi-code-limits">Wokey</a>，K3.1 Pro：Max 5h 1,176 万未缓存输入或 122 万输出，约 12.5 个窗口 / 月（11-23~11-30 生产实测 Max 1.00×、Allegretto 0.30×）；Pro 按比例约 330 万输入或 34.7 万输出，"缓存命中几乎不计"。',
       '<a href="https://github.com/Fei2411/real-api-pricing/pull/138">real-api-pricing PR #138</a>，旧版 Allegretto 一次 22 分钟会话：1596 万 token（95.27% 缓存）消耗周额度 16.33%，反推高速版约 0.98 亿 / 周。',
       '<a href="https://blog.csdn.net/kuyu05/article/details/163857784">CSDN</a>：旧版 Moderato K3 约 2400 万 / 周，Allegretto 约 1 亿 / 周。'
     ]],

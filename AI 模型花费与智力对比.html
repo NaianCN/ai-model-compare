@@ -91,7 +91,7 @@ td.vendor{font-weight:600}
   <div class="head" id="part-head">
     <div>
     <h1>AI 模型性价比对比</h1>
-    <p class="sub">对比各模型思考档位的智力指数与每任务花费。数据来自 Artificial Analysis（v5.0.2），2026-11-30 核对。花费使用美元和对数刻度。另见 <a href="Arena%20排行榜.html" style="color:inherit">Arena 排行榜</a>、<a href="20%20美元套餐可用量对比.html" style="color:inherit">$20 套餐可用量</a>。</p>
+    <p class="sub">对比各模型思考档位的智力指数与每任务花费。数据来自 Artificial Analysis（v5.0.2），2026-12-05 核对。花费使用美元和对数刻度。另见 <a href="Arena%20排行榜.html" style="color:inherit">Arena 排行榜</a>、<a href="20%20美元套餐可用量对比.html" style="color:inherit">$20 套餐可用量</a>。</p>
     </div>
   </div>
 
@@ -110,7 +110,7 @@ td.vendor{font-weight:600}
 
   <section class="card" id="part-chart">
     <div class="chart">
-      <canvas id="c" role="img" aria-label="折线图，横轴为每任务花费（美元，对数刻度，刻度 0.05 至 30 美元），纵轴为 Artificial Analysis 智力指数 v5.0.2。Claude Fable 5.2 在 3.10 到 26.54 美元之间得分 54 到 65，为全图最高；Gemini 4 Carbon 最高为 60 分、每任务 7.76 美元，Gemini 4 Neon 在 0.88 到 6.44 美元之间得分 44 到 62；Gemini 4 Hydrogen 在 0.37 到 3.16 美元之间得分 27 到 54；Claude Opus 5.5 在 0.98 到 10.04 美元之间得分 35 到 59；GPT-6.2 Sol 在 0.18 到 1.01 美元之间得分 41 到 57；GPT-6.1 Terra 在 0.07 到 0.96 美元之间得分 29 到 51；GPT-6.2 Astra 在 0.66 到 4.00 美元之间得分 46 到 62；Muse Ember 在 0.12 到 0.14 美元之间得分 34 到 36；Sonnet 5.5 与 Fable 5.2 位于中高花费区间；Gemini 4 Argon 在 8.63 美元为 48 分，在 7.06 美元为 51 分；Step 5 在 2.53 美元为 40 分；Tencent Hy4 在 1.03 美元为 35 分；Kimi K3.1 Pro 在 3.68 美元为 47 分；GLM-5.3 在 1.57 美元为 23 分，在 5.01 美元为 32 分，GLM-5.3-Flash 在 0.58 美元为 28 分；DeepSeek V4.1 Flash 1017 在 0.46 美元为 29 分，在 0.60 美元为 32 分，MiniMax-M3.1-Flash 在 0.49 美元为 29 分。"></canvas>
+      <canvas id="c" role="img" aria-label="折线图，横轴为每任务花费（美元，对数刻度，刻度 0.05 至 30 美元），纵轴为 Artificial Analysis 智力指数 v5.0.2。Claude Fable 5.2 在 3.10 到 26.54 美元之间得分 54 到 65，为全图最高；Gemini 4 Carbon 最高为 60 分、每任务 7.76 美元，Gemini 4 Neon 在 0.88 到 6.44 美元之间得分 44 到 62；Gemini 4 Hydrogen 在 0.37 到 3.16 美元之间得分 27 到 54；Claude Opus 5.5 在 0.98 到 10.04 美元之间得分 35 到 59；GPT-6.2 Sol 在 0.18 到 1.01 美元之间得分 41 到 57；GPT-6.1 Terra 在 0.07 到 0.96 美元之间得分 29 到 51；GPT-6.2 Astra 在 0.66 到 4.00 美元之间得分 46 到 62；Muse Ember 在 0.12 到 0.14 美元之间得分 34 到 36；Sonnet 5.5 与 Fable 5.2 位于中高花费区间；Gemini 4 Argon 在 8.63 美元为 48 分，在 7.06 美元为 51 分；Step 5 在 1.48 美元为 40 分；Tencent Hy4 在 1.03 美元为 35 分；Kimi K3.1 Pro 在 3.68 美元为 47 分；MiniMax-M4 在 1.74 美元为 47 分，MiniMax-M3.1-Flash 在 0.49 美元为 29 分；GLM-5.3 在 1.57 美元为 23 分，在 5.01 美元为 32 分，GLM-5.3-Flash 在 0.58 美元为 28 分；DeepSeek V4.1 Flash 1017 在 0.46 美元为 29 分，在 0.60 美元为 32 分。"></canvas>
     </div>
     <div class="legend" id="legend"></div>
     <p class="dash-note" id="legend-key">虚线 = 该模型的评分与实际表现疑似存在差异</p>
@@ -229,7 +229,7 @@ function smallPng(canvas, done){
      pts:[[0.88,44,'low'],[1.90,55,'medium'],[3.74,60,'high'],[6.44,62,'xhigh']]},
     {name:'Gemini 4 Hydrogen', fam:'Gemini', letter:'G', color:'#0f766e', note:'2026-11 发布，2026-11-13 新增；闭源推理版，单价 $1.50 / $7.50，100 万 token 上下文，支持文本、图像、语音、视频输入；AA 列出 low、medium、high、xhigh 四档，无 max',
      pts:[[0.37,27,'low'],[0.80,41,'medium'],[1.87,51,'high'],[3.16,54,'xhigh']]},
-    {name:'GLM-5.3', fam:'GLM', letter:'Z', color:'#008300', note:'',
+    {name:'GLM-5.3', fam:'GLM', letter:'Z', color:'#008300', note:'AA 标记为弃用（Status: All）',
      pts:[[1.57,23,'low'],[5.01,32,'max']]},
     {name:'GLM-5.3-Flash', fam:'GLM', letter:'Z', color:'#16a34a', note:'智谱编程套餐模型，2026-11-03 重新上榜（v5.0 恢复评分）；AA 未标档位，记为默认',
      pts:[[0.58,28,'default']]},
@@ -237,6 +237,8 @@ function smallPng(canvas, done){
      pts:[[0.46,29,'high'],[0.60,32,'max']]},
     {name:'Kimi K3.1 Pro', fam:'Kimi', letter:'K', color:'#be185d', note:'2026-10-23 发布，2026-10-24 新增；已转为开放权重（商用受限，19 个 API 提供商）；AA 只给出一档且未标档位，记为默认（官方默认 max，low、high 两档 AA 未测）；仅推理版',
      pts:[[3.68,47,'default']]},
+    {name:'MiniMax-M4', fam:'MiniMax', letter:'N', color:'#e11d48', note:'2026-12-03 发布，2026-12-05 新增；闭源推理版（2.7T 总参数 / 66B 激活），100 万上下文，单价 $0.80 / $3.10，仅 MiniMax 1 个提供商；AA 榜单未标档位（详情页默认 max），记为默认',
+     pts:[[1.74,47,'default']]},
     {name:'MiniMax-M3.1-Flash', fam:'MiniMax', letter:'N', color:'#be123c', note:'2026-10 发布，2026-10-23 新增；闭源，页面未列出档位，记为默认；仅推理版',
      pts:[[0.49,29,'default']]},
     {name:'Muse Spark Open', fam:'Muse', letter:'M', color:'#d946ef', note:'开放权重（816B 总参数 / 42B 激活）；AA 仅列出 xhigh 档',
@@ -254,9 +256,9 @@ function smallPng(canvas, done){
      pts:[[0.26,30,'default']]},
     {name:'MiMo-V2.6 Flash', fam:'MiMo', letter:'I', color:'#ca8a04', note:'页面未列出档位，记为默认；仅推理版，非推理版未给出',
      pts:[[0.13,27,'default']]},
-    {name:'Step 5', fam:'Step', letter:'S', color:'#0284c7', note:'2026-11 发布，2026-11-30 新增；闭源推理版，单价 $1.00 / $2.70，100 万上下文；AA 未标档位，记为默认',
-     pts:[[2.53,40,'default']]},
-    {name:'Step 5 Preview', fam:'Step', letter:'S', color:'#4f46e5', note:'页面未列出档位，记为默认；非推理版未给出',
+    {name:'Step 5', fam:'Step', letter:'S', color:'#0284c7', note:'2026-11 发布，2026-11-30 新增；闭源推理版，单价 $1.00 / $2.70，100 万上下文；AA 未标档位，记为默认；2026-12-05 核对花费降至 $1.48',
+     pts:[[1.48,40,'default']]},
+    {name:'Step 5 Preview', fam:'Step', letter:'S', color:'#4f46e5', note:'AA 标记为弃用（Status: All）；页面未列出档位，记为默认；非推理版未给出',
      pts:[[3.94,29,'default']]},
     {name:'Tencent Hy4', fam:'Hy', letter:'H', color:'#0ea5e9', note:'腾讯混元，2026-11 发布，2026-11-05 新增；闭源，推理版，支持文本和图像输入，100 万 token 上下文；2026-11-10 起 AA 给出花费，仅腾讯 1 个提供商',
      pts:[[1.03,35,'default']]}

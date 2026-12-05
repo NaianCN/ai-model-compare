@@ -90,7 +90,7 @@ ul.notes li{margin-bottom:6px}
   <div class="head" id="part-head">
     <div>
       <h1>Arena 排行榜</h1>
-      <p class="sub">汇总 <a href="https://arena.ai/leaderboard">Arena</a> 的智能体、对话、编程、图像和视频榜单，每榜最多显示 15 名。本站于 2026-11-30 核对全部 14 榜，官方日期见各榜。另见 <a href="AI%20模型花费与智力对比.html">AI 模型花费与智力对比</a>、<a href="20%20美元套餐可用量对比.html">$20 套餐可用量</a>。</p>
+      <p class="sub">汇总 <a href="https://arena.ai/leaderboard">Arena</a> 的智能体、对话、编程、图像和视频榜单，每榜最多显示 15 名。本站于 2026-12-05 核对全部 14 榜，官方日期见各榜。另见 <a href="AI%20模型花费与智力对比.html">AI 模型花费与智力对比</a>、<a href="20%20美元套餐可用量对比.html">$20 套餐可用量</a>。</p>
     </div>
   </div>
 
@@ -169,38 +169,38 @@ function smallPng(canvas, done){
 (function(){
   // 行：[排名, 型号, 厂商, 分数, ±区间, 是否 Preliminary, 票数/会话数, 价格, (Agent 榜) 每任务花费 P50]
   var DATA = {
-  'agent':{total:69, date:'2026-11-22', rows:[
-    [1,'Claude Fable 5.2 (Max)','Anthropic',1449,39,0,null,null,'$15.95'], [2,'Claude Opus 5.5 (Max)','Anthropic',1342,27,0,null,null,'$5.24'],
-    [3,'Gemini 4 Neon (xHigh)','Google',1331,33,1,null,null,'$2.49'], [4,'Gemini 4 Carbon (High)','Google',1304,9,0,null,null,null],
-    [5,'Claude Sonnet 5.5 (Max)','Anthropic',1292,38,0,null,null,'$4.77'], [6,'GPT-6 Astra (Max)','OpenAI',1284,26,0,null,null,'$5.81'],
-    [7,'Claude Opus 5.5 (High)','Anthropic',1275,14,0,null,null,'$1.94'], [8,'GPT-6.2 Astra (Max)','OpenAI',1275,38,0,null,null,'$3.46'],
-    [9,'Gemini 4 Hydrogen (xHigh)','Google',1272,23,1,null,null,null], [10,'Claude Fable 5.1 (Max)','Anthropic',1265,27,0,null,null,'$6.51'],
-    [11,'GPT-6.2 Sol (Max)','OpenAI',1241,33,0,null,null,'$1.03'], [12,'GPT-6.1 Sol (Max)','OpenAI',1237,15,0,null,null,'$1.06'],
-    [13,'GPT-6.1 Terra (Max)','OpenAI',1230,15,0,null,null,'$0.81'], [14,'Gemini 4 Argon (High)','Google',1229,13,0,null,null,'$1.08'],
-    [15,'Claude Sonnet 5.5 (High)','Anthropic',1202,25,0,null,null,'$0.69']
+  'agent':{total:78, date:'2026-12-04', rows:[
+    [1,'Claude Fable 5.2 (Max)','Anthropic',1435,37,0,null,null,'$20.98'], [2,'Claude Opus 5.5 (Max)','Anthropic',1348,28,0,null,null,'$8.05'],
+    [3,'Gemini 4 Neon (xHigh)','Google',1314,20,1,null,null,'$2.86'], [4,'Gemini 4 Carbon (High)','Google',1305,10,0,null,null,'$2.84'],
+    [5,'GPT-6 Astra (Max)','OpenAI',1282,27,0,null,null,'$9.71'], [6,'Claude Sonnet 5.5 (Max)','Anthropic',1281,39,0,null,null,'$4.70'],
+    [7,'Claude Opus 5.5 (High)','Anthropic',1276,15,0,null,null,'$2.25'], [8,'Claude Fable 5.1 (Max)','Anthropic',1272,28,0,null,null,'$10.73'],
+    [9,'Gemini 4 Hydrogen (xHigh)','Google',1262,19,1,null,null,'$1.50'], [10,'GPT-6.1 Sol (Max)','OpenAI',1238,16,0,null,null,'$1.42'],
+    [11,'GPT-6.2 Astra (Max)','OpenAI',1236,32,0,null,null,'$4.79'], [12,'GPT-6.1 Terra (Max)','OpenAI',1232,15,0,null,null,'$1.15'],
+    [13,'Gemini 4 Argon (High)','Google',1232,13,0,null,null,'$1.52'], [14,'GPT-6.2 Sol (Max)','OpenAI',1214,38,0,null,null,'$1.08'],
+    [15,'GPT-6.1 Sol (Medium)','OpenAI',1207,13,0,null,null,'$0.45']
   ]},
-  'agent/alignment':{total:68, date:'2026-11-24', rows:[
-    [1,'GPT-6.2 Sol','OpenAI',86.1,3.9,0,null,null,null], [2,'GPT-6.2 Astra','OpenAI',85.1,4.2,0,null,null,null],
-    [3,'GPT-6.1 Terra','OpenAI',84.9,2,0,null,null,null], [4,'GPT-6 Astra','OpenAI',84.7,3.1,0,null,null,null],
-    [5,'GPT-6.1 Sol','OpenAI',84.5,2.4,0,null,null,null], [6,'GPT-6 Sol','OpenAI',80.9,2.9,0,null,null,null],
-    [7,'GPT-6 Luna','OpenAI',80.4,1.7,0,null,null,null], [8,'Kimi K3.1 Pro','Moonshot',78.2,3,0,null,null,null],
-    [9,'Claude Fable 5.2','Anthropic',78.2,4.2,0,null,null,null], [10,'GPT-5.6 Sol','OpenAI',75.4,2.9,0,null,null,null],
-    [11,'GPT-5.6 Terra','OpenAI',73.3,2.8,0,null,null,null], [12,'GPT-5.6 Luna','OpenAI',72.6,2.4,0,null,null,null],
-    [13,'Gemini 4 Hydrogen','Google',70.8,3.5,0,null,null,null], [14,'Gemini 4 Neon','Google',70.7,4.7,0,null,null,null],
-    [15,'Grok 4.7','SpaceXAI',70.7,2.6,0,null,null,null]
+  'agent/alignment':{total:68, date:'2026-12-03', rows:[
+    [1,'GPT-6.2 Sol','OpenAI',86.5,5.8,0,null,null,null], [2,'GPT-6 Astra','OpenAI',85.4,3,0,null,null,null],
+    [3,'GPT-6.2 Astra','OpenAI',85.2,5.1,0,null,null,null], [4,'GPT-6.1 Terra','OpenAI',85,2,0,null,null,null],
+    [5,'GPT-6.1 Sol','OpenAI',84.1,2.5,0,null,null,null], [6,'GPT-6 Sol','OpenAI',80.9,2.9,0,null,null,null],
+    [7,'GPT-6 Luna','OpenAI',80.3,1.6,0,null,null,null], [8,'Kimi K3.1 Pro','Moonshot',78.1,3.1,0,null,null,null],
+    [9,'Claude Fable 5.2','Anthropic',78,3.9,0,null,null,null], [10,'Ergo','Amazon',77.1,3,0,null,null,null],
+    [11,'GPT-5.6 Sol','OpenAI',76,2.9,0,null,null,null], [12,'GPT-5.6 Terra','OpenAI',72.9,2.9,0,null,null,null],
+    [13,'GPT-5.6 Luna','OpenAI',72.5,2.5,0,null,null,null], [14,'Gemini 4 Neon','Google',71,2.9,0,null,null,null],
+    [15,'Grok 4.7','SpaceXAI',70.8,2.7,0,null,null,null]
   ]},
   'chat/text':{total:427, date:'2026-11-23', rows:[
-    [1,'Gemini 4 Carbon (High)','Google',1527,10,0,null,null,'$0.05'], [2,'Gemini 4 Argon (High)','Google',1520,5,0,null,null,'$0.03'],
+    [1,'Gemini 4 Carbon (High)','Google',1527,10,0,null,null,'$0.09'], [2,'Gemini 4 Argon (High)','Google',1520,5,0,null,null,'$0.04'],
     [3,'Gemini 4 Neon (xHigh)','Google',1512,9,0,null,null,'$0.08'], [4,'Muse Wonder (Max)','Meta',1512,6,0,null,null,'$0.10'],
     [5,'Claude Opus 5.5 (High)','Anthropic',1507,6,0,null,null,'$0.08'], [6,'Claude Fable 5 (High)','Anthropic',1504,4,0,null,null,'$0.14'],
-    [7,'Claude Opus 4.6 (High)','Anthropic',1503,3,0,null,null,'$0.07'], [8,'Claude Fable 5.2 (Max)','Anthropic',1502,9,0,null,null,'$0.24'],
+    [7,'Claude Opus 4.6 (High)','Anthropic',1503,3,0,null,null,'$0.07'], [8,'Claude Fable 5.2 (Max)','Anthropic',1502,9,0,null,null,'$0.25'],
     [9,'Claude Fable 5.1 (Max)','Anthropic',1502,5,0,null,null,'$0.46'], [10,'Claude Opus 4.7 (High)','Anthropic',1501,4,0,null,null,'$0.06'],
     [11,'Gemini 3.8 Flash (High)','Google',1498,4,0,null,null,'$0.01'], [12,'Muse Spark 1.3 (Max)','Meta',1498,5,0,null,null,'$0.02'],
     [13,'Claude Opus 4.6','Anthropic',1496,4,0,null,null,'$0.06'], [14,'Claude Opus 4.7','Anthropic',1494,4,0,null,null,'$0.06'],
     [15,'Muse Spark 1.2 (xHigh)','Meta',1493,6,0,null,null,'$0.01']
   ]},
   'chat/vision':{total:170, date:'2026-11-25', rows:[
-    [1,'Claude Fable 5 (High)','Anthropic',1309,7,0,null,null,'$0.21'], [2,'Claude Fable 5.2 (Max)','Anthropic',1302,15,0,null,null,'$0.38'],
+    [1,'Claude Fable 5 (High)','Anthropic',1309,7,0,null,null,'$0.21'], [2,'Claude Fable 5.2 (Max)','Anthropic',1302,15,0,null,null,'$0.39'],
     [3,'Claude Opus 4.7','Anthropic',1299,6,0,null,null,'$0.09'], [4,'Claude Opus 4.6 (High)','Anthropic',1298,6,0,null,null,'$0.10'],
     [5,'Claude Opus 4.7 (High)','Anthropic',1298,7,0,null,null,'$0.10'], [6,'Qwen3.8-Max','Alibaba',1295,8,0,null,null,'$0.04'],
     [7,'Gemini 3.7 Flash (High)','Google',1294,9,0,null,null,'$0.02'], [8,'Muse Spark','Meta',1294,9,0,null,null,null],
@@ -209,45 +209,45 @@ function smallPng(canvas, done){
     [13,'Muse Spark 1.3 (xHigh)','Meta',1290,7,0,null,null,'$0.03'], [14,'GPT-6.1 Sol (Max)','OpenAI',1289,9,0,null,null,'$0.06'],
     [15,'Gemini 3 Pro','Google',1289,7,0,null,null,null]
   ]},
-  'chat/document':{total:46, date:'2026-11-08', rows:[
-    [1,'Claude Fable 5.1 (Max)','Anthropic',1515,15,0,null,null,'$1.58'], [2,'Claude Opus 5 (High)','Anthropic',1509,6,0,null,null,'$0.63'],
-    [3,'Claude Opus 4.6 (High)','Anthropic',1508,7,0,null,null,'$0.54'], [4,'Claude Opus 4.6','Anthropic',1506,5,0,null,null,'$0.50'],
-    [5,'Claude Fable 5 (High)','Anthropic',1497,7,0,null,null,'$1.06'], [6,'Claude Opus 4.7 (High)','Anthropic',1496,7,0,null,null,'$0.72'],
-    [7,'Claude Opus 4.7','Anthropic',1495,7,0,null,null,'$0.71'], [8,'GPT-5.5 (High)','OpenAI',1484,6,0,null,null,'$0.35'],
-    [9,'Gemini 3.8 Flash (High)','Google',1482,8,0,null,null,'$0.05'], [10,'Claude Sonnet 4.6','Anthropic',1482,6,0,null,null,'$0.30'],
-    [11,'GPT-5.5','OpenAI',1481,5,0,null,null,'$0.28'], [12,'GPT-5.6 Sol (xHigh)','OpenAI',1480,7,0,null,null,'$0.41'],
-    [13,'Gemini 3.7 Flash (High)','Google',1476,8,0,null,null,'$0.04'], [14,'Claude Opus 4.8 (High)','Anthropic',1475,7,0,null,null,'$0.72'],
-    [15,'GPT-5.4','OpenAI',1473,6,0,null,null,'$0.12']
+  'chat/document':{total:48, date:'2026-12-01', rows:[
+    [1,'Claude Fable 5.1 (Max)','Anthropic',1514,15,0,null,null,'$1.58'], [2,'Claude Opus 5 (High)','Anthropic',1509,6,0,null,null,'$0.63'],
+    [3,'Claude Opus 4.6 (High)','Anthropic',1507,7,0,null,null,'$0.54'], [4,'Claude Opus 4.6','Anthropic',1506,6,0,null,null,'$0.50'],
+    [5,'Claude Fable 5 (High)','Anthropic',1496,7,0,null,null,'$1.06'], [6,'Claude Opus 4.7 (High)','Anthropic',1495,7,0,null,null,'$0.72'],
+    [7,'Claude Opus 4.7','Anthropic',1495,7,0,null,null,'$0.71'], [8,'GPT-5.5 (High)','OpenAI',1485,6,0,null,null,'$0.35'],
+    [9,'Gemini 3.8 Flash (High)','Google',1484,8,0,null,null,'$0.05'], [10,'Claude Sonnet 4.6','Anthropic',1482,6,0,null,null,'$0.30'],
+    [11,'GPT-5.5','OpenAI',1481,6,0,null,null,'$0.28'], [12,'GPT-5.6 Sol (xHigh)','OpenAI',1480,7,0,null,null,'$0.41'],
+    [13,'Gemini 3.7 Flash (High)','Google',1479,7,0,null,null,'$0.04'], [14,'Claude Opus 4.8 (High)','Anthropic',1474,7,0,null,null,'$0.72'],
+    [15,'GPT-5.4','OpenAI',1472,6,0,null,null,'$0.12']
   ]},
   'chat/search':{total:45, date:'2026-11-20', rows:[
     [1,'Amazon-Web-Search-Agent','Amazon',1266,15,0,null,null,null], [2,'Qwen3.8-Max','Alibaba',1261,11,0,null,null,null],
     [3,'GPT-5.6 Sol (xHigh)','OpenAI',1256,7,0,null,null,'$0.41'], [4,'Claude Opus 4.6 (Search)','Anthropic',1252,5,0,null,null,'$0.29'],
     [5,'GPT-5.5 (Search)','OpenAI',1246,6,0,null,null,'$0.38'], [6,'Claude Opus 5 (High)','Anthropic',1238,7,0,null,null,'$0.35'],
-    [7,'Claude Fable 5.1 (High)','Anthropic',1237,7,0,null,null,'$0.53'], [8,'GPT-6 Astra (Max)','OpenAI',1231,8,0,null,null,'$0.98'],
+    [7,'Claude Fable 5.1 (High)','Anthropic',1237,7,0,null,null,'$0.53'], [8,'GPT-6 Astra (Max)','OpenAI',1231,8,0,null,null,'$0.97'],
     [9,'Claude Opus 4.7','Anthropic',1230,5,0,null,null,'$0.21'], [10,'GPT-6.1 Sol (Max)','OpenAI',1230,8,0,null,null,'$0.17'],
     [11,'Claude Fable 5 (High)','Anthropic',1228,7,0,null,null,'$0.47'], [12,'ERNIE 5.1','Baidu',1227,10,0,null,null,'$0.02'],
     [13,'Claude Sonnet 4.6 (Search)','Anthropic',1220,5,0,null,null,'$0.13'], [14,'Grok 4.5','SpaceXAI',1216,6,0,null,null,'$0.12'],
-    [15,'Claude Opus 5.5 (Medium)','Anthropic',1214,7,0,null,null,'$0.21']
+    [15,'Claude Opus 5.5 (Medium)','Anthropic',1214,7,0,null,null,'$0.20']
   ]},
-  'code/webdev':{total:163, date:'2026-11-23', rows:[
-    [1,'Claude Fable 5.2 (xHigh)','Anthropic',1822,16,0,null,null,'$11.89'], [2,'Claude Opus 5.5 (Max)','Anthropic',1820,11,0,null,null,'$8.95'],
-    [3,'Claude Sonnet 5.5 (xHigh)','Anthropic',1773,9,0,null,null,'$3.04'], [4,'Gemini 4 Carbon (High)','Google',1769,15,0,null,null,'$1.61'],
-    [5,'Gemini 4 Neon (xHigh)','Google',1765,14,0,null,null,'$2.58'], [6,'GPT-6 Astra (Max)','OpenAI',1764,8,0,null,null,'$9.53'],
-    [7,'GPT-6.2 Astra (Max)','OpenAI',1761,15,0,null,null,'$5.50'], [8,'GPT-6.2 Sol (Max)','OpenAI',1755,14,0,null,null,'$1.49'],
-    [9,'Qwen4-Max (xHigh)','Alibaba',1752,16,0,null,null,'$4.18'], [10,'GPT-6.1 Sol (Max)','OpenAI',1745,9,0,null,null,'$1.82'],
-    [11,'Claude Fable 5.1 (Max)','Anthropic',1742,8,0,null,null,'$11.55'], [12,'Muse Wonder Full (Max)','Meta',1724,15,0,null,null,null],
-    [13,'Claude Sonnet 5.5 (High)','Anthropic',1715,8,0,null,null,'$1.29'], [14,'Gemini 4 Hydrogen (xHigh)','Google',1701,15,0,null,null,'$1.35'],
+  'code/webdev':{total:166, date:'2026-12-04', rows:[
+    [1,'Claude Opus 5.5 (Max)','Anthropic',1818,10,0,null,null,'$8.94'], [2,'Claude Fable 5.2 (xHigh)','Anthropic',1818,14,0,null,null,'$11.94'],
+    [3,'Claude Sonnet 5.5 (xHigh)','Anthropic',1772,9,0,null,null,'$3.04'], [4,'GPT-6.2 Astra (Max)','OpenAI',1771,13,0,null,null,'$5.47'],
+    [5,'GPT-6 Astra (Max)','OpenAI',1763,8,0,null,null,'$9.52'], [6,'Gemini 4 Carbon (High)','Google',1759,11,0,null,null,'$3.06'],
+    [7,'Gemini 4 Neon (xHigh)','Google',1759,11,0,null,null,'$2.47'], [8,'GPT-6.2 Sol (Max)','OpenAI',1752,12,0,null,null,'$1.48'],
+    [9,'Qwen4-Max (xHigh)','Alibaba',1749,15,0,null,null,'$2.57'], [10,'GPT-6.1 Sol (Max)','OpenAI',1747,9,0,null,null,'$1.82'],
+    [11,'Claude Fable 5.1 (Max)','Anthropic',1742,7,0,null,null,'$11.55'], [12,'Muse Wonder Full (Max)','Meta',1724,15,0,null,null,null],
+    [13,'Claude Sonnet 5.5 (High)','Anthropic',1713,8,0,null,null,'$1.29'], [14,'Gemini 4 Hydrogen (xHigh)','Google',1701,12,0,null,null,'$1.21'],
     [15,'Claude Opus 5 (Max)','Anthropic',1692,7,0,null,null,'$4.77']
   ]},
-  'code/image-to-webdev':{total:70, date:'2026-11-20', rows:[
-    [1,'Claude Opus 5.5 (Max)','Anthropic',1758,19,0,null,null,'$7.63'], [2,'Claude Sonnet 5.5 (xHigh)','Anthropic',1746,14,0,null,null,'$2.44'],
-    [3,'Claude Fable 5.1 (Max)','Anthropic',1723,12,0,null,null,'$9.76'], [4,'GPT-6 Astra (Max)','OpenAI',1719,11,0,null,null,'$9.61'],
-    [5,'GPT-6.1 Sol (Max)','OpenAI',1695,13,0,null,null,'$2.36'], [6,'Qwen4-Max (xHigh)','Alibaba',1675,16,0,null,null,'$6.94'],
-    [7,'GPT-6.1 Terra (Max)','OpenAI',1674,20,0,null,null,'$0.97'], [8,'Claude Opus 5 (Max)','Anthropic',1664,10,0,null,null,'$4.86'],
-    [9,'GPT-6 Sol (Max)','OpenAI',1659,10,0,null,null,'$2.00'], [10,'Qwen3.8-Max (0902)','Alibaba',1639,19,0,null,null,null],
-    [11,'Muse Spark 1.3 (Max)','Meta',1636,9,0,null,null,'$1.17'], [12,'Claude Fable 5 (High)','Anthropic',1620,9,0,null,null,'$4.20'],
-    [13,'Hy4','Tencent',1619,16,0,null,null,'$0.42'], [14,'Qwen3.8-Max','Alibaba',1615,11,0,null,null,'$2.77'],
-    [15,'DeepSeek-V4.1-Flash-20260910 (Max)','DeepSeek',1612,23,0,null,null,'$0.06']
+  'code/image-to-webdev':{total:72, date:'2026-12-01', rows:[
+    [1,'Claude Opus 5.5 (Max)','Anthropic',1765,17,0,null,null,'$7.69'], [2,'Claude Sonnet 5.5 (xHigh)','Anthropic',1744,13,0,null,null,'$2.49'],
+    [3,'Claude Fable 5.1 (Max)','Anthropic',1724,12,0,null,null,'$9.82'], [4,'GPT-6 Astra (Max)','OpenAI',1718,11,0,null,null,'$9.68'],
+    [5,'GPT-6.1 Sol (Max)','OpenAI',1699,12,0,null,null,'$2.33'], [6,'GPT-6.1 Terra (Max)','OpenAI',1684,18,0,null,null,'$0.97'],
+    [7,'Qwen4-Max (xHigh)','Alibaba',1676,16,0,null,null,'$6.36'], [8,'Claude Opus 5 (Max)','Anthropic',1664,10,0,null,null,'$4.86'],
+    [9,'GPT-6 Sol (Max)','OpenAI',1662,10,0,null,null,'$2.04'], [10,'Qwen3.8-Max (0902)','Alibaba',1639,19,0,null,null,null],
+    [11,'Muse Spark 1.3 (Max)','Meta',1635,9,0,null,null,'$1.16'], [12,'Kimi K3.1 Pro (Max)','Moonshot',1633,15,0,null,null,'$1.16'],
+    [13,'Hy4','Tencent',1621,15,0,null,null,'$0.40'], [14,'Claude Fable 5 (High)','Anthropic',1620,9,0,null,null,'$4.20'],
+    [15,'Qwen3.8-Max','Alibaba',1616,11,0,null,null,'$2.77']
   ]},
   'image/text-to-image':{total:88, date:'2026-11-30', rows:[
     [1,'GPT-Image-2.5 Sunburst','OpenAI',1430,5,0,null,null,'$0.04'], [2,'GPT-Image-2.6 Sunburst (Medium)','OpenAI',1414,7,0,null,null,'$0.05'],
@@ -279,31 +279,31 @@ function smallPng(canvas, done){
     [13,'Gemini 3 Pro Image Preview (nano-banana-pro)','Google',1366,5,0,null,null,null], [14,'MiniMax H3-Image','MiniMax',1365,9,0,null,null,null],
     [15,'Gemini 3 Pro Image (nano-banana-pro, 2K)','Google',1364,3,0,null,null,'$0.14']
   ]},
-  'video/text-to-video':{total:50, date:'2026-11-08', rows:[
-    [1,'Gemini Omni 1.2 Flash','Google',1540,16,0,null,null,'$0.70'], [2,'Gemini Omni 1.1 Flash','Google',1513,15,0,null,null,'$1.00'],
-    [3,'gemini-omni-flash','Google',1509,9,0,null,null,'$1.00'], [4,'Grok Imagine Video 1.5','SpaceXAI',1488,19,0,null,null,null],
-    [5,'Dreamina Seedance 2.0 (720p)','Bytedance',1483,8,0,null,null,'$1.66'], [6,'Dreamina Seedance 2.5 (720p)','Bytedance',1479,9,0,null,null,'$2.31'],
-    [7,'Wan 3.0','Alibaba',1476,12,0,null,null,'$2.00'], [8,'SkyReels V4','Skywork',1459,19,0,null,null,null],
-    [9,'FLUX 3 Video','Black Forest Labs',1458,9,0,null,null,'$0.85'], [10,'Muse Video','Meta',1457,15,0,null,null,null],
-    [11,'MiniMax H3','MiniMax',1456,8,0,null,null,'$0.80'], [12,'HappyHorse 1.0','Alibaba-ATH',1429,13,0,null,null,null],
-    [13,'Sora 2 Pro','OpenAI',1367,7,0,null,null,'$0.80'], [14,'Veo 3.1 (Audio)','Google',1363,15,0,null,null,'$3.20'],
-    [15,'Veo 3.1 (Audio, 1080p)','Google',1363,11,0,null,null,'$3.20']
+  'video/text-to-video':{total:51, date:'2026-12-01', rows:[
+    [1,'Gemini Omni 1.2 Flash','Google',1541,9,0,null,null,'$0.70'], [2,'Gemini Omni 1.1 Flash','Google',1514,16,0,null,null,'$1.00'],
+    [3,'gemini-omni-flash','Google',1511,8,0,null,null,'$1.00'], [4,'kling-4.0-20261103','KlingAI',1505,17,0,null,null,'$1.54'],
+    [5,'Grok Imagine Video 1.5','SpaceXAI',1487,19,0,null,null,'$0.96'], [6,'Dreamina Seedance 2.5 (720p)','Bytedance',1487,8,0,null,null,'$2.31'],
+    [7,'Dreamina Seedance 2.0 (720p)','Bytedance',1480,8,0,null,null,'$1.66'], [8,'Wan 3.0','Alibaba',1476,12,0,null,null,'$2.00'],
+    [9,'Muse Video','Meta',1458,15,0,null,null,null], [10,'SkyReels V4','Skywork',1458,19,0,null,null,'$1.20'],
+    [11,'MiniMax H3','MiniMax',1456,8,0,null,null,'$0.80'], [12,'FLUX 3 Video','Black Forest Labs',1456,8,0,null,null,'$0.85'],
+    [13,'HappyHorse 1.0','Alibaba-ATH',1428,13,0,null,null,'$1.40'], [14,'Sora 2 Pro','OpenAI',1368,7,0,null,null,'$0.80'],
+    [15,'Veo 3.1 (Audio)','Google',1364,15,0,null,null,'$3.20']
   ]},
-  'video/image-to-video':{total:50, date:'2026-11-08', rows:[
-    [1,'Gemini Omni 1.2 Flash','Google',1503,12,0,null,null,'$0.70'], [2,'Dreamina Seedance 2.5 (720p)','Bytedance',1494,8,0,null,null,'$2.31'],
-    [3,'MiniMax H3','MiniMax',1493,6,0,null,null,'$1.30'], [4,'Gemini Omni 1.1 Flash','Google',1487,11,0,null,null,'$1.00'],
-    [5,'Wan 3.0','Alibaba',1482,11,0,null,null,'$2.00'], [6,'Dreamina Seedance 2.0 (720p)','Bytedance',1480,7,0,null,null,'$1.51'],
-    [7,'SkyReels V4','Skywork',1475,16,0,null,null,null], [8,'gemini-omni-flash','Google',1463,6,0,null,null,'$1.00'],
-    [9,'HiDream-O1-Video-1.0','HiDream',1458,9,0,null,null,null], [10,'Grok Imagine Video 1.5 (720p)','SpaceXAI',1453,5,0,null,null,'$1.12'],
-    [11,'FLUX 3 Video (20260811)','Black Forest Labs',1451,6,0,null,null,'$0.85'], [12,'HappyHorse 1.0','Alibaba-ATH',1443,10,0,null,null,null],
-    [13,'Wan 2.7','Alibaba',1427,6,0,null,null,'$0.80'], [14,'Grok Imagine Video (720p)','SpaceXAI',1411,4,0,null,null,'$0.56'],
-    [15,'Veo 3.1 (Audio)','Google',1399,11,0,null,null,'$3.20']
+  'video/image-to-video':{total:51, date:'2026-12-01', rows:[
+    [1,'Gemini Omni 1.2 Flash','Google',1510,7,0,null,null,'$0.70'], [2,'kling-4.0-20261103','KlingAI',1498,20,0,null,null,'$1.54'],
+    [3,'MiniMax H3','MiniMax',1495,6,0,null,null,'$1.30'], [4,'Dreamina Seedance 2.5 (720p)','Bytedance',1495,7,0,null,null,'$2.31'],
+    [5,'Gemini Omni 1.1 Flash','Google',1488,11,0,null,null,'$1.00'], [6,'Wan 3.0','Alibaba',1483,11,0,null,null,'$2.00'],
+    [7,'Dreamina Seedance 2.0 (720p)','Bytedance',1479,7,0,null,null,'$1.51'], [8,'SkyReels V4','Skywork',1477,16,0,null,null,'$1.20'],
+    [9,'gemini-omni-flash','Google',1466,6,0,null,null,'$1.00'], [10,'HiDream-O1-Video-1.0','HiDream',1457,10,0,null,null,'$0.97'],
+    [11,'Grok Imagine Video 1.5 (720p)','SpaceXAI',1453,4,0,null,null,'$1.12'], [12,'FLUX 3 Video (20260811)','Black Forest Labs',1451,6,0,null,null,'$0.85'],
+    [13,'HappyHorse 1.0','Alibaba-ATH',1443,11,0,null,null,'$1.40'], [14,'Wan 2.7','Alibaba',1429,6,0,null,null,'$0.80'],
+    [15,'Grok Imagine Video (720p)','SpaceXAI',1410,4,0,null,null,'$0.56']
   ]},
   'video/video-edit':{total:12, date:'2026-11-11', rows:[
     [1,'Wan 3.0','Alibaba',1424,14,0,null,null,'$2.00'], [2,'Dreamina Seedance 2.5 (720p)','Bytedance',1419,12,0,null,null,'$2.31'],
     [3,'Gemini Omni 1.2 Flash','Google',1396,17,0,null,null,'$0.70'], [4,'gemini-omni-flash','Google',1380,12,0,null,null,'$1.00'],
     [5,'MiniMax H3','MiniMax',1378,10,0,null,null,'$1.30'], [6,'Dreamina Seedance 2.0 (720p)','Bytedance',1368,11,0,null,null,'$1.51'],
-    [7,'SkyReels V4','Skywork',1364,21,0,null,null,null], [8,'HappyHorse 1.0','Alibaba-ATH',1306,14,0,null,null,null],
+    [7,'SkyReels V4','Skywork',1364,21,0,null,null,'$1.20'], [8,'HappyHorse 1.0','Alibaba-ATH',1306,14,0,null,null,'$1.12'],
     [9,'Kling O3 Pro','KlingAI',1266,9,0,null,null,'$1.68'], [10,'Grok Imagine Video','SpaceXAI',1250,9,0,null,null,'$0.56'],
     [11,'Kling O1 Pro','KlingAI',1190,9,0,null,null,'$1.34'], [12,'Runway Gen-4 Aleph','Runway',1182,9,0,null,null,'$0.91']
   ]}

@@ -269,6 +269,10 @@ function smallPng(canvas, done){
   var kimiPro = [KIMI_WIN / kimiUsed(0.1) / 100, KIMI_WIN / kimiUsed(0) / 100];
 
   var L = {
+    awesomeMM:'<a href="https://github.com/mahonzhan/awesome-coding-plan/blob/9b8291dcb219187646b851841e248dc243f0e6c6/README.md">Awesome Coding Plan</a>',
+    mzz:'<a href="https://m.mozhenzhen.com/plans/minimax-token-plan-cn-explore?cache=95&use=5">模真真</a>',
+    mmRap:'<a href="https://github.com/Fei-Craft/real-api-pricing/blob/f963d447cbe98df5fc394b27075af8091b17c6c3/data/adopted.csv">Real API Pricing</a>',
+
     step:'<a href="https://platform.stepfun.com/docs/zh/step-plan/pricing">Step Plan 计费</a>',
     stepRates:'<a href="https://platform.stepfun.com/docs/zh/guides/pricing/details">Step 模型价格</a>',
     mmCN:'<a href="https://www.minimax.cn/m-plan">国内订阅页</a>',
@@ -351,8 +355,12 @@ function smallPng(canvas, done){
     {id:"step", name:"StepFun · Step Plan Plus", tier:"¥99 / 月", price:99, cur:'CNY', color:"--c-step", rows:[
       {m:'Step 5', aa:40, kind:'off', badge:'月度积分', lo:stepLow/2, hi:stepLow, lab:['高峰','低谷'], why:L.step+' 每月 1,600M Credits，100 万积分抵 ¥1。'+L.stepRates+' 每百万 token 缓存读取、未命中输入、输出分别 ¥0.70、¥7、¥20。标准负载低谷 ¥0.954，高峰扣双倍。'}
     ]},
-    {id:"mmcn", name:"MiniMax M Plan · 国内", tier:"Explore · ¥119 / 月", price:119, cur:'CNY', color:"--c-mm", rows:[],
-      quota:'国内 Go 的 3 倍用量', link:L.mmCN},
+    {id:"mmcn", name:"MiniMax M Plan · 国内", tier:"Explore · ¥119 / 月", price:119, cur:'CNY', color:"--c-mm", rows:[
+      {m:'M4', aa:'40–47', kind:'thi', badge:'Awesome Coding Plan', lo:6.28, why:L.awesomeMM+' 12 月 4 日列出国内 Explore 每周约 1.57 亿，按 4 周计。未见完整账号记录。'},
+      {m:'M4', aa:'40–47', kind:'thi', badge:'模真真', lo:4.49, why:L.mzz+' 按 95% 缓存、国内 Go 样本的 3 倍推算。与上一行是同一套餐的两种估算，不能相加。'},
+      {m:'M3.1 Flash', kind:'thi', badge:'模真真', lo:53.2, why:L.mzz+' 按 95% 缓存、国内 Go 样本的 3 倍推算。与 M4 共用周额度。'},
+      {m:'M3.1 Flash Preview', kind:'est', badge:'RAP · 历史', lo:47.941, why:L.mmRap+' 10 月 1 日国内 Go 样本约 2397 万 token 消耗周额度 6%，按 4 周和 3 倍额度外推。样本起点未经确认，仅供预览版参考。'}
+    ]},
     {id:"mmus", name:"MiniMax M Plan · 海外", tier:"Go · $22 / 月", price:22, cur:'USD', color:"--c-mm", rows:[],
       quota:'海外 Go 基准档', link:L.mmUS},
     {id:"cc", name:"Command Code GOAT", tier:"$10 / 月", price:10, cur:'USD', color:"--c-cc", rows:[
@@ -426,7 +434,7 @@ function smallPng(canvas, done){
 
   var RAW = [
     ['Step Plan Plus',null,'--c-step',[L.step+' · '+L.stepRates+'。1,600 ÷ 0.954 ÷ 100 ≈ 16.77 亿 token，全部在高峰使用约 8.39 亿。']],
-    ['MiniMax M Plan',null,'--c-mm',[L.mmCN+' Explore ¥119 / 月，'+L.mmUS+' Go $22 / 月。',mmRule]],
+    ['MiniMax M Plan',null,'--c-mm',[L.mmCN+' Explore ¥119 / 月，'+L.mmUS+' Go $22 / 月。',mmRule,L.awesomeMM+' 估计国内 Explore 的 M4 每月 6.28 亿。'+L.mzz+' 按 95% 缓存估计 M4 为 4.49 亿、M3.1 Flash 为 53.2 亿。'+L.mmRap+' 的 47.94 亿来自旧版 Flash Preview。']],
     ['Claude Pro','Claude',null,[
       L.wokey+' 12 月 7 日统计 138 个账号。按各自模型组合折合每周约 $170 API 价值，中间一半为 $157–176，周均约 2590 万非缓存 token。',
       L.rap+' 的 12 月 8 日 Sonnet 5.5 样本折合 38.26 亿/月。Opus 5 和 5.5 使用较早的双账号记录。'+L.fable+'中的赠送额度已到期。'
@@ -536,6 +544,9 @@ function smallPng(canvas, done){
   function groupHtml(p){
     var f = mode === 'norm' ? factor(p) : 1;
     var html = '<div class="vgroup"><div class="vhead">' + logo(p) + '<b>' + p.name + '</b><small>' + p.tier + '</small></div>';
+    if (p.id === 'mmcn'){
+      html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 仅周限 · M3.1 Flash 另有 5 小时限额</b><span>下方为第三方估算，同一套餐的用量不能相加。</span>'+L.mmCN+'</div>';
+    }
     if (p.quota){
       html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 · 仅周限</b><b>M3.1 Flash · 5 小时及周限</b><span>'+p.quota+' · 未公布月 token 数</span>'+p.link+'</div>';
     }
@@ -664,7 +675,7 @@ function smallPng(canvas, done){
     }
     p.rows.forEach(function(r, i){
       var first = i === 0 && !p.messages;
-      var rng = function(k){ return r.hi != null ? fmt(r.lo*k) + '–' + fmt(r.hi*k) : fmt(r.lo*k); };
+      var rng = function(k){ if (p.id === 'mmcn') return (r.lo*k).toFixed(2); return r.hi != null ? fmt(r.lo*k) + '–' + fmt(r.hi*k) : fmt(r.lo*k); };
       dt += '<tr' + (first ? ' class="first"' : '') + '>' +
         '<td class="nw">' + (first ? planCell : '') + '</td>' +
         '<td class="nw">' + r.m + '<br>' + badge(r) + (r.lab ? ' <span style="color:var(--sec);font-size:12px">' + r.lab[0] + '–' + r.lab[1] + '</span>' : '') + '</td>' +

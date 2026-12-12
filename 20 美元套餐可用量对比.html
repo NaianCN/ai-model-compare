@@ -159,7 +159,7 @@ ul.notes li{margin-bottom:6px}
   </div>
 
   <div class="card" id="part-chart">
-    <h2 class="source-heading">用量依据 <small>按原始证据分级，字母表示可核验程度。月用量均为换算值。</small></h2>
+    <h2 class="source-heading">用量依据 <small>按原始证据分级，字母表示可核验程度。同一套餐和模型优先保留 A 级。</small></h2>
     <div class="source-key" id="source-key"></div>
     <div class="key">
       <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor"/></svg>单一数值</span>
@@ -173,7 +173,7 @@ ul.notes li{margin-bottom:6px}
 
   <section id="part-stats">
   <h2 id="stats-title">各套餐的用量依据</h2>
-  <p class="lead">仅统计有月 token 数据的行，消息条数和相对额度另列。同一模型有多种依据时分开统计。范围取各行的最低和最高值，单位为亿 token / 月。</p>
+  <p class="lead">仅统计有月 token 数据的行，官方消息条数另列。同一套餐内，有 A 级换算的模型只列官方数据，其他模型按来源分行统计。范围取各行的最低和最高值，单位为亿 token / 月。</p>
   <div class="tablewrap"><table id="stats" aria-labelledby="stats-title"><thead><tr>
     <th>套餐</th><th class="num">月费</th><th class="num">数据行</th>
     <th class="num">A 官方换算</th><th class="num">B 账号样本</th><th class="num">C 间接估算</th><th class="num">D 假设推算</th>
@@ -258,7 +258,7 @@ function smallPng(canvas, done){
   // DeepSeek：预算 ÷ 每百万 token 的元价
   function ds(c, i, o){ return BUDGET / blend(c,i,o) / 100; }
 
-  // Qoder：官方 Ask 约 3–4 Credits / 次，参考值为 50K 上下文；mult 为官方模型系数，以 Auto 0.5× 为基准
+  // Qoder：官方 Ask 约 3–4 Credits / 次，参考值为 50K 上下文；mult 为官方模型系数，假设基准倍率为 0.5×
   function qoder(credits, mult){
     var k = 50000 / 1e8 * (0.5 / mult);
     return [credits / 4 * k, credits / 3 * k];
@@ -269,7 +269,13 @@ function smallPng(canvas, done){
   var kimiPro = [KIMI_WIN / kimiUsed(0.1) / 100, KIMI_WIN / kimiUsed(0) / 100];
 
   var L = {
-    awesomeMM:'<a href="https://github.com/mahonzhan/awesome-coding-plan/blob/9b8291dcb219187646b851841e248dc243f0e6c6/README.md">Awesome Coding Plan</a>',
+    dial:'<a href="https://modeldial.com/subscriptions">ModelDial</a>',
+    witch:'<a href="https://witchery.cc/article-witchery-474.html">Witchery Lab</a>',
+    qplus:'<a href="https://m.mozhenzhen.com/plans/qoder-cn-advanced-pro-plus">模真真 · Qoder 高级版</a>',
+    qtest:'<a href="https://m.mozhenzhen.com/plans/qoder-cn-pro-pro">模真真 · Qoder 专业版</a>',
+    x2v:'<a href="https://aiplans.dev/zh/guides/claude-pro-opus-5-5-quota">x2v 测试记录</a>',
+
+    acp:'<a href="https://github.com/mahonzhan/awesome-coding-plan/blob/9b8291dcb219187646b851841e248dc243f0e6c6/README.md">Awesome Coding Plan</a>',
     mzz:'<a href="https://m.mozhenzhen.com/plans/minimax-token-plan-cn-explore?cache=95&use=5">模真真</a>',
     mmRap:'<a href="https://github.com/Fei-Craft/real-api-pricing/blob/f963d447cbe98df5fc394b27075af8091b17c6c3/data/adopted.csv">Real API Pricing</a>',
 
@@ -295,7 +301,6 @@ function smallPng(canvas, done){
     qfaq:'<a href="https://docs.qoder.cn/product-overview/account-subscription-faq">官方 FAQ</a>',
     qhelp:'<a href="https://help.aliyun.com/zh/lingma/credits">阿里云 Credits 说明</a>',
     qsel:'<a href="https://docs.qoder.cn/user-guide/model-selector">官方模型选择器</a>',
-    qcsdn:'<a href="https://blog.csdn.net/weixin_28832121/article/details/166918939">CSDN 单人估算</a>',
     qdoc:'<a href="https://docs.qoder.cn/product-overview/model-consumption-reference-update">Qoder 官方倍率</a>',
     cc:'<a href="https://commandcode.ai/docs/plans/goat">Command Code 官方额度表</a>',
     oc:'<a href="https://opencode.ai/docs/go/">OpenCode 官方 Go 档说明</a>'
@@ -319,16 +324,29 @@ function smallPng(canvas, done){
   }
 
   function qoderRows(c){
-    var k = c / 2000, au = qoder(c, 0.3), q4 = qoder(c, 0.4), a = qoder(c, 0.5), g = qoder(c, 0.8), l = qoder(c, 0.1);
-    return [
-      {m:'Auto（0.3×）', kind:'est', badge:'Ask 次数', lo:au[0], hi:au[1], est:1, why:c+' Credits 按假设的 0.5× 基准（每次 3–4 Credits，假设用满 5 万 token，'+L.qfaq+'，'+L.qhelp+'）再 × 0.5 ÷ 0.3（参考倍率见'+L.qsel+'）。'},
-      {m:'Qwen4-Max（0.4×）', aa:43, kind:'est', badge:'Ask 次数', lo:q4[0], hi:q4[1], est:1, why:'按 0.5× 基准 × 0.5 ÷ 0.4，系数见'+L.qsel+'。'},
-      {m:'Qwen3.8-Max（0.5×）', aa:34, historical:true, kind:'est', badge:'Ask 次数', lo:a[0], hi:a[1], est:1, why:c+' Credits ÷ 每次 3–4 Credits × 假设每次 5 万 token（'+L.qfaq+'，'+L.qhelp+'）。'},
-      {m:'GLM-5.3（0.8×）', aa:32, kind:'est', badge:'Ask 次数', lo:g[0], hi:g[1], est:1, why:'按 0.5× 基准 × 0.5 ÷ 0.8，系数见'+L.qsel+'。官方说系数只是相对参考，不是抵扣依据。'},
-      {m:'GLM-5.3（0.8×）', kind:'est', badge:'CSDN 单人', lo:0.2*k, hi:1/3*k, est:1, fresh:(0.006*k).toFixed(3)+'–'+(0.01*k).toFixed(3), why:c+' Credits × 300–500 token（'+L.qcsdn+'）÷ 3%。'},
-      {m:'GLM-5.3-Flash（0.1×）', kind:'est', badge:'Ask 次数', lo:l[0], hi:l[1], est:1, why:'按 0.5× 基准 × 0.5 ÷ 0.1，参考 '+L.qsel+'。'},
-      {m:'GLM-5.3-Flash（0.1×）', kind:'est', badge:'CSDN 单人', lo:0.4*k, hi:0.6*k, est:1, fresh:(0.012*k).toFixed(3)+'–'+(0.018*k).toFixed(3), why:c+' Credits × 600–900 token（'+L.qcsdn+'）÷ 3%。'}
-    ];
+    var au = qoder(c,0.3);
+    var rows = [{m:'Auto（0.3×）', kind:'est', badge:'Ask 次数', lo:au[0], hi:au[1], est:1,
+      why:c+' Credits，按每次 3–4 Credits、用满 5 万 token，假设基准倍率 0.5×，再乘 0.5 ÷ 0.3。'+L.qfaq+'、'+L.qhelp+'、'+L.qsel+'。未找到 Auto 独立用量记录。'}];
+    // 两档分别取来源页的月估计，避免用已舍入的专业版数值乘三。
+    return rows.concat([
+      ['Qwen4-Max',0.72,2.17,43],['Qwen3.8-Max',0.45,1.35,34],['GLM-5.3',0.38,1.13,32],
+      ['GLM-5.3-Flash',3.35,10.1,28],['MiniMax M4',1.03,3.1,'40–47'],['Kimi K3.1 Pro',0.42,1.25,47]
+    ].map(function(x){
+      var pro = c===2000;
+      return {m:x[0], aa:x[3], historical:x[0]==='Qwen3.8-Max', kind:'thi',
+        badge:'模真真', lo:pro?x[1]:x[2],
+        why:(pro?L.qtest:L.qplus)+' 以 95% 缓存和每月 '+c+' 积分估算，不计签到或赠送。'+
+          (x[0]==='MiniMax M4'?'按常规价，未计限时折扣。':'')};
+    }));
+  }
+
+  function kimiDial(model,amount){
+    return {m:model,kind:'thi',badge:'ModelDial',lo:amount,
+      why:L.dial+' 按 Kimi Code 五小时窗口和月额度比例估算，缓存 93%、未命中输入 6.7%、含思考输出 0.3%。按原月池列示。'};
+  }
+  function plusDial(model,aa,monthly,method){
+    return {m:model,aa:aa,kind:'thi',badge:'ModelDial',lo:monthly*12/52*4,
+      why:L.dial+' '+method+'。来源按平均月计 '+monthly+' 亿，本站乘 12 ÷ 52 × 4 换成四周。'};
   }
 
   var astraLimit = {model:'GPT-6.3 Astra', range:'18–150', aa:64};
@@ -340,9 +358,16 @@ function smallPng(canvas, done){
       {m:"Sonnet 5.5", aa:55, kind:"mea", badge:"Claude Code", confidence:"中", lo:38.26,
        why:'<a href="https://github.com/Fei2411/real-api-pricing/blob/f963d447cbe98df5fc394b27075af8091b17c6c3/data/research/claude-pro-sonnet55-maintainer-2026-12-08.json">12 月 6–8 日样本</a>共 930 次调用，含 1 次 Opus 5.5。周用量从 9% 到 31%，按缓存写入和标准负载折算。'},
       {m:"Opus 5.5", aa:59, kind:"mea", badge:"双账号", confidence:"高", lo:30.46, fresh:"0.94", why:"两个 Pro 账号轮询 /api/oauth/usage，Opus 5.5 ≥95% 区段 13.97 亿 raw token 对应周 +183pp，合并 Real API Pricing 的 11-07 满窗读数。"},
+      {m:'Opus 5.5',aa:59,kind:'thi',badge:'Awesome Coding Plan',lo:6.15*4,why:L.acp+' 11 月 24 日列出每周 6.15 亿，按 4 周估算，未披露缓存占比。'},
+      {m:'Opus 5.5',aa:59,kind:'thi',badge:'x2v · 高缓存',lo:11.5*4,why:L.x2v+' 11 月 4 日单账号 147 次调用，按 99% 缓存读取、0.2% 输出模拟编程负载，每周约 11.5 亿。'},
       {m:"Opus 5", kind:"mea", badge:"双账号", confidence:"高", lo:25.89, why:"两个 Pro 账号 09-14~09-22 轮询，Opus 5 共 10.22 亿 raw token = 周 +148pp。"}
     ]},
     {id:"gpt", name:"ChatGPT Plus", messages:astraLimit, tier:"$20 / 月", price:20, cur:'USD', logo:"GPT", color:"--c-gpt", rows:[
+      {m:astraLimit.model,aa:astraLimit.aa,kind:'mea',badge:'ModelDial',lo:0.3094/0.23*4,
+       why:L.dial+' 12 月 12 日单个 Plus 账号记录 3094 万 token，周额度消耗约 23%。按原始用量 ÷ 23% × 4，未计额外购买的 credits。周百分比取整会影响结果。'},
+      plusDial('GPT-6.2 Astra',62,2.59,'11 月 20 日样本经计量修复调整，降幅 28.6%'),
+      plusDial('GPT-6.2 Sol',57,11.61,'11 月 20 日样本经计量修复调整，降幅 20%'),
+      plusDial('GPT-6.1 Terra',51,20.59,'按同档 6.1 Sol 用量的两倍推算'),
       {m:"GPT-6 Luna", aa:28, kind:"mea", badge:"Codex", confidence:"高", lo:92.03, why:"Real API Pricing 的 Codex（effort=max）周窗 6% ≈ 1.376 亿 token，按来源标准负载折算。采样日期为 09-27 至 09-28。"},
       {m:"GPT 5.6 Luna", kind:"mea", badge:"Plus 面板", confidence:"高", lo:70.58, why:"Real API Pricing 的 Plus 面板：1.127 亿 token = 周额度约 6%，按来源标准负载折算。采样日期为 09-08。"},
       {m:"GPT-6.1 Sol", aa:55, historical:true, kind:"mea", badge:"Codex", confidence:"高", lo:15.16, fresh:"0.27", why:"Real API Pricing 以 11-09 两条 Codex 样本折算，周均 3.79 亿 × 4。"},
@@ -356,13 +381,16 @@ function smallPng(canvas, done){
       {m:'Step 5', aa:40, kind:'off', badge:'月度积分', lo:stepLow/2, hi:stepLow, lab:['高峰','低谷'], why:L.step+' 每月 1,600M Credits，100 万积分抵 ¥1。'+L.stepRates+' 每百万 token 缓存读取、未命中输入、输出分别 ¥0.70、¥7、¥20。标准负载低谷 ¥0.954，高峰扣双倍。'}
     ]},
     {id:"mmcn", name:"MiniMax M Plan · 国内", tier:"Explore · ¥119 / 月", price:119, cur:'CNY', color:"--c-mm", rows:[
-      {m:'M4', aa:'40–47', kind:'thi', badge:'Awesome Coding Plan', lo:6.28, why:L.awesomeMM+' 12 月 4 日列出国内 Explore 每周约 1.57 亿，按 4 周计。未见完整账号记录。'},
+      {m:'M4', aa:'40–47', kind:'thi', badge:'Awesome Coding Plan', lo:6.28, why:L.acp+' 12 月 4 日列出国内 Explore 每周约 1.57 亿，按 4 周计。未见完整账号记录。'},
       {m:'M4', aa:'40–47', kind:'thi', badge:'模真真', lo:4.49, why:L.mzz+' 按 95% 缓存、国内 Go 样本的 3 倍推算。与上一行是同一套餐的两种估算，不能相加。'},
       {m:'M3.1 Flash', kind:'thi', badge:'模真真', lo:53.2, why:L.mzz+' 按 95% 缓存、国内 Go 样本的 3 倍推算。与 M4 共用周额度。'},
+      {m:'M3.1 Flash',kind:'thi',badge:'Go ×3 · 低缓存',lo:0.1919*10*4*3,why:L.witch+' 10 月 24 日国内 Go 满 5 小时窗口约 1919 万 token，周消耗约 10%。按四周和国内 Explore 三倍用量换算，长上下文测试缓存命中不足 60%。'},
       {m:'M3.1 Flash Preview', kind:'est', badge:'RAP · 历史', lo:47.941, why:L.mmRap+' 10 月 1 日国内 Go 样本约 2397 万 token 消耗周额度 6%，按 4 周和 3 倍额度外推。样本起点未经确认，仅供预览版参考。'}
     ]},
-    {id:"mmus", name:"MiniMax M Plan · 海外", tier:"Go · $22 / 月", price:22, cur:'USD', color:"--c-mm", rows:[],
-      quota:'海外 Go 基准档', link:L.mmUS},
+    {id:"mmus", name:"MiniMax M Plan · 海外", tier:"Go · $22 / 月", price:22, cur:'USD', color:"--c-mm", rows:[
+      {m:'M3.1 Flash',kind:'mea',badge:'低缓存',lo:0.6294/0.10*4,why:L.witch+' 10 月 24 日海外 Go 单账号长上下文测试，缓存命中不足 60%，5 小时窗口用满共 6294 万 token，周消耗约 10%。按四周换算。'},
+      {m:'M3.1 Flash',kind:'thi',badge:'高缓存',lo:10.8/0.90*4,why:L.witch+' 同账号 10 月 24–30 日使用 10.8 亿，输入缓存命中 94.8%，据周消耗 90% 推算。用量统计和周窗口起止未完全核实。'}
+    ]},
     {id:"cc", name:"Command Code GOAT", tier:"$10 / 月", price:10, cur:'USD', color:"--c-cc", rows:[
       usageRow('V4.1 Flash',100,0.003,0.15,0.60,L.limits+'、'+L.cc,true,32),
       usageRow('V4 Flash',60,0.003,0.15,0.60,L.cc,true),
@@ -379,27 +407,29 @@ function smallPng(canvas, done){
     ]},
     {id:'glm', name:'GLM Coding Lite', tier:'¥118 / 月', price:118, cur:'CNY', logo:'GLM', color:'--c-glm', rows:[
       {m:'GLM-5.4', aa:42, kind:'off', badge:'积分系数', lo:glm(1.1,4.6,16), hi:glm(1.1,4.6,16)*2, lab:['高峰','低谷'], why:'2026-11-23 发布；每周 10000 积分，系数 缓存 1.1 / 输入 4.6 / 输出 16，低谷按 50% 抵扣（'+L.glm+'）。'},
-      {m:'GLM-5.4', aa:42, kind:'thi', badge:'Coding Plan', lo:2.97, hi:5.93, lab:['高峰','低谷'], why:'95% 缓存、0.5% 输出（<a href="https://www.codingplan.fyi/platforms/zhipu/">codingplan.fyi</a>，2026-12-12 核对）。'},
       {m:'GLM-5.3', aa:32, kind:'off', badge:'积分系数', lo:glm(1.7,6.9,24), hi:glm(1.7,6.9,24)*2, lab:['高峰','低谷'], why:'每周 10000 积分，系数 缓存 1.7 / 输入 6.9 / 输出 24，低谷按 50% 抵扣（'+L.glm+'）。'},
-      {m:'GLM-5.3', aa:32, kind:'thi', badge:'Coding Plan', lo:1.93, hi:3.86, lab:['高峰','低谷'], why:'95% 缓存、0.5% 输出（<a href="https://www.codingplan.fyi/platforms/zhipu/">codingplan.fyi</a>）。real-api-pricing 用 97% 缓存，结果与官方系数计算相同。'},
       {m:'GLM-5.3-Flash', aa:28, kind:'off', badge:'限时五折', lo:glm(0.28,1.15,4), hi:glm(0.28,1.15,4)*2, lab:['高峰','低谷'], why:'11-24 至 12-24 抵扣五折，系数 0.28 / 1.15 / 4（原 0.56 / 2.3 / 8，'+L.glm+'）。'},
-      {m:'GLM-5.3-Flash', aa:28, kind:'thi', badge:'Coding Plan', lo:11.70, hi:23.40, lab:['高峰','低谷'], why:'95% 缓存、计入五折优惠（原 5.85 / 11.70 亿）。'}
     ]},
     {id:'qoder', name:'Qoder CN 专业版', tier:'¥59 / 月，2000 Credits', price:59, cur:'CNY', color:'--c-qoder', rows:qoderRows(2000)},
     {id:'qoderplus', name:'Qoder CN 高级版', tier:'¥169 / 月，6000 Credits，超出 $20', price:169, cur:'CNY', color:'--c-qoder', rows:qoderRows(6000)},
     {id:'mimo', name:'MiMo Token Plan Standard', tier:'¥99 / 月', price:99, cur:'CNY', logo:'MiMo', color:'--c-mimo', rows:[
       {m:'MiMo-V2.6-Pro', aa:30, kind:'off', badge:'积分系数', lo:mimo(11e9,2.5,300,600), hi:mimo(11e9,2.5,300,600)/0.8, lab:['日间','夜间'], why:'每月 110 亿 Credits，系数 缓存 2.5 / 未命中 300 / 输出 600；0:00–8:00 消耗 × 0.8（'+L.mimo+'）。'},
-      {m:'MiMo-V2.6-Pro', kind:'thi', badge:'第三方复算', lo:8.51, hi:10.64, lab:['日间','夜间'], why:L.rap+'，算法相同；面板对照偏差 −6.6%。'},
       {m:'MiMo-V2.6-Flash', aa:27, kind:'off', badge:'积分系数', lo:mimo(11e9,2,100,200), hi:mimo(11e9,2,100,200)/0.8, lab:['日间','夜间'], why:'系数 2 / 100 / 200（'+L.mimo+'）。'},
-      {m:'MiMo-V2.6-Flash', kind:'thi', badge:'第三方复算', lo:20.22, hi:25.28, lab:['日间','夜间'], why:L.rap+'，算法相同。'}
     ]},
     {id:'kimi', name:'Kimi Plus', tier:'¥99 / 月', price:99, cur:'CNY', logo:'Kimi', color:'--c-kimi', rows:[
+      kimiDial('K3.1-Pro 256K',2.19),
+      kimiDial('K3',2.3),
+      kimiDial('K3-256K',4.6),
       {m:'K3.1-Pro 256K', aa:47, kind:'est', badge:'跨档外推', lo:kimiPro[0]/2, hi:kimiPro[1]/2, est:1, why:'Pro 的估算 ÷ 2，依据官方额度倍数 Plus 2×、Pro 4×（<a href="https://www.kimi.com/membership/pricing">Kimi 价格页</a>）。这个倍数写的是 Agent 额度，Kimi Code 是否同比未确认。'},
       {m:'K3.1-Pro 256K', kind:'thi', badge:'Coding Plan', lo:0.38, why:L.cp+'，95% 缓存。'},
       {m:'K3', kind:'thi', badge:'Coding Plan', lo:0.32, why:L.cp+'，95% 缓存；256K 上下文 0.65 亿。'},
       {m:'K3', kind:'est', badge:'旧套餐外推', lo:1.95, why:L.rap+'，由旧版 Allegretto 单日读数推算。'}
     ]},
     {id:'kimipro', name:'Kimi Pro', tier:'¥199 / 月，超出 $20', price:199, cur:'CNY', logo:'Kimi', color:'--c-kimi', rows:[
+      kimiDial('K3.1-Pro',4.33),
+      kimiDial('K3.1-Pro 高速版',2.16),
+      kimiDial('K3',4.54),
+      kimiDial('K3-256K',9.09),
       {m:'K3.1-Pro', aa:47, kind:'thi', badge:'Wokey 外推', lo:kimiPro[0], hi:kimiPro[1], est:1, why:'<a href="https://wokey.ai/kimi-code-limits">Wokey</a> 用 8 个 Pro 账号拟合，Pro 窗口为 Max 的 27.8%，每百万未命中输入或输出分别占 Max 窗口的 8.5% 或 82%，每月约 12.5 个窗口。缓存读取按输入的 1/10 算得下限，按免费算得上限。'},
       {m:'K3.1-Pro', kind:'thi', badge:'Coding Plan', lo:1.91, why:L.cp+'，95% 缓存。'},
       {m:'K3', kind:'thi', badge:'Coding Plan', lo:1.62, why:L.cp+'，95% 缓存。'},
@@ -410,6 +440,12 @@ function smallPng(canvas, done){
       {m:'V4-Pro', kind:'off', badge:'API 单价', lo:ds(0.3,9,27), hi:ds(0.15,4.5,13.5), lab:['高峰','低谷'], why:'高峰 ¥0.30 / ¥9 / ¥27，低谷减半（'+L.ds+'）。'}
     ]}
   ];
+
+  // 同一套餐同一模型有官方换算时，主图、统计和明细只使用该依据。
+  V.forEach(function(plan){
+    var official = new Set(plan.rows.filter(function(r){return r.kind==='off';}).map(function(r){return r.m;}));
+    plan.rows = plan.rows.filter(function(r){return r.kind==='off' || !official.has(r.m);});
+  });
 
   var RULES = [
     ['StepFun','Step Plan Plus',99,99,L.step+' 每月 1,600M Credits，不结转。北京时间周一至周五 09:00–12:00、14:00–18:00，Step 5 扣双倍积分。部分老订阅例外。'],
@@ -434,18 +470,19 @@ function smallPng(canvas, done){
 
   var RAW = [
     ['Step Plan Plus',null,'--c-step',[L.step+' · '+L.stepRates+'。1,600 ÷ 0.954 ÷ 100 ≈ 16.77 亿 token，全部在高峰使用约 8.39 亿。']],
-    ['MiniMax M Plan',null,'--c-mm',[L.mmCN+' Explore ¥119 / 月，'+L.mmUS+' Go $22 / 月。',mmRule,L.awesomeMM+' 估计国内 Explore 的 M4 每月 6.28 亿。'+L.mzz+' 按 95% 缓存估计 M4 为 4.49 亿、M3.1 Flash 为 53.2 亿。'+L.mmRap+' 的 47.94 亿来自旧版 Flash Preview。']],
+    ['MiniMax M Plan',null,'--c-mm',[L.mmCN+' Explore ¥119 / 月，'+L.mmUS+' Go $22 / 月。',mmRule,L.witch+' 海外 Go 的 M3.1 Flash 按四周估计，低缓存约 25.18 亿，高缓存约 48 亿。国内 Explore 低缓存按国内 Go 的三倍估算。',L.acp+' 估计国内 Explore 的 M4 每月 6.28 亿。'+L.mzz+' 按 95% 缓存估计 M4 为 4.49 亿、M3.1 Flash 为 53.2 亿。'+L.mmRap+' 的 47.94 亿来自旧版 Flash Preview。']],
     ['Claude Pro','Claude',null,[
+      L.dial+' 收录 SemiAnalysis 10 月 5 日的 Agent 负载月估算，Sonnet 5.5 约 42 亿、Opus 5.5 约 29 亿。'+L.x2v+' 另测高缓存负载，按四周折算 46 亿。',
       L.wokey+' 12 月 7 日统计 138 个账号。按各自模型组合折合每周约 $170 API 价值，中间一半为 $157–176，周均约 2590 万非缓存 token。',
       L.rap+' 的 12 月 8 日 Sonnet 5.5 样本折合 38.26 亿/月。Opus 5 和 5.5 使用较早的双账号记录。'+L.fable+'中的赠送额度已到期。'
     ]],
     ['ChatGPT Plus','GPT',null,[
       L.wokey+' 12 月 7 日统计 36 个 Codex 账号，折合每周约 $53 API 价值，中间一半为 $40–67，每周约 640 万非缓存 token。',
-      L.codex+'和<a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">官方帮助</a>列出标准速度下 6.3 Astra 的订阅用量约为 6.2 的 3 倍。两者都缺同口径的月 token 样本，仅列消息范围。',
+      L.codex+'和<a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">官方帮助</a>列出标准速度下 6.3 Astra 的订阅用量约为 6.2 的 3 倍。官方给出消息范围，主图另按 '+L.dial+' 的 12 月 12 日单账号周消耗推算。',
       L.rap+' 中的历史型号保留原采样日期。credits 价比用于间接推算，增购价不能直接换算 Plus 的月额度。'
     ]],
     ['Command Code GOAT',null,'--c-cc',[
-      L.cc+'列出每款模型的额度与三段价格。'+L.limits+'明确 V4.1 Flash 可用 $100，旧表采用的 $70 来自第三方共享池假设。',
+      L.cc+' 列出各模型的额度和单价。'+L.limits+' 中 V4.1 Flash 的月额度为 $100。',
       'V4.1 Flash Ultrafast 现为 $10，每百万 token 缓存 $0.024、输入 $1.20、输出 $4.80。价格和额度同时减半，可用量基本持平。'
     ]],
     ['OpenCode Go',null,'--c-oc',[
@@ -454,24 +491,20 @@ function smallPng(canvas, done){
     ]],
     ['GLM Coding Plan','GLM',null,[
       L.glm+'给出 95% 缓存时 Lite 每周的参考范围，GLM-5.4 为 0.72–1.46 亿，GLM-5.3 为 0.48–0.97 亿，GLM-5.3-Flash 五折期为 2.92–5.84 亿。主图按 97% 缓存及官方系数另算。',
-      '<a href="https://www.codingplan.fyi/platforms/zhipu/">codingplan.fyi</a>（95% 缓存，2026-12-12 核对）：Lite 月参考 GLM-5.4 2.97 / 5.93 亿、GLM-5.3 1.93 / 3.86 亿、GLM-5.3-Flash（五折）11.70 / 23.40 亿（周 × 4，高峰 / 低谷）。',
-      '<a href="https://blog.csdn.net/kuyu05/article/details/163857784">CSDN</a>（90.9% 缓存）：Lite 每周 0.43–0.87 亿。作者实测 Pro 4.23 亿 / 周（94% 缓存）。',
-      L.rap+'：Lite GLM-5.3 2.06 / 4.12 亿 / 月，Flash（常规价）6.24 / 12.49 亿。'
     ]],
     ['Qoder CN',null,'--c-qoder',[
+      L.qtest+' 和 '+L.qplus+' 分别按 2000 和 6000 积分、95% 缓存估算。Auto 缺少分模型数据，保留 Ask 假设。',
       L.qfaq+'：Editor Ask 约 3–4 Credits / 次，Agent 约 7–12。'+L.qhelp+'称这些是 50K 上下文的参考值，Agent 通常是 Ask 的 2–4 倍。',
       L.qsel+'（2026-11-18 更新，相对系数，不是抵扣依据）：Auto 0.3×，Fast 0.6×，Qwen4-Max 0.4×，Qwen3.8-Max 0.5×，DeepSeek-V4-Pro 0.5×，GLM-5.3 0.8×，Kimi-K3.1-Pro 1.0×，Kimi-K2.8-Preview 0.8×，Step-5-Preview 0.3×，Qwen3.8-Flash / DeepSeek-Flash / GLM-5.3-Flash / MiniMax-M3.1-Flash 0.1×。没有公布每 token 的 Credits。',
-      L.qcsdn+'：1 Credit ≈ 轻量 600–900，主力 300–500，旗舰 150–250 token。',
       '<a href="https://developer.aliyun.com/article/1757177">阿里云开发者社区</a>帖子：Editor Ask 3–4 Credits / 次，Agent 7–12，Quest 约 50，写于 9 月系数调整前。Quest 约 50 Credits / 次，来自这篇社区帖，专业版约 40 次。',
     ]],
     ['MiMo Token Plan','MiMo',null,[
       L.mimo+'：Lite / Standard / Pro / Max 每月 41 / 110 / 380 / 820 亿 Credits；按 Flash 估每月中等到复杂任务约 200 / 1600 / 5600 / 12800 个。',
       L.mimo+'举例：1000 万未命中缓存的 V2.6-Pro 输入消耗 30 亿 Credits。',
-      L.rap+'：Standard V2.6-Pro 8.51 / 10.64 亿，Flash 20.22 / 25.28 亿，与按官方系数计算一致；面板对照偏差 −6.6%。',
-      '<a href="https://github.com/mahonzhan/awesome-coding-plan">awesome-coding-plan</a>：Pro ¥329 用 V2.5-Pro 约 13 亿 / 月。'
     ]],
     ['Kimi Code','Kimi',null,[
       '<a href="https://www.kimi.com/membership/pricing">官方价格页</a>：额度倍数 Go 基准，Plus 2×，Pro 4×，Max 14×，Ultra 28×。官方不公布 token 或积分额度，加油包价格"近似官方 API 价"。',
+      L.dial+' 以 93% 缓存和 0.3% 输出量推算 K3.1 Pro，Plus 约 2.19 亿、Pro 约 4.33 亿。K3-256K 单列，不能与 K3 相加。',
       L.cp+'（95% 缓存，估算，不是实测）：Plus K3 0.32 亿 / 月，K3 256K 0.65，K2.8-Preview 0.99（五折）；Pro K3.1-Pro 1.91，高速版 0.95，K3 1.62，K2.8-Preview 4.96。5 小时 = 月 ÷ 25。',
       L.rap+'：Plus K3 1.95 亿，Pro 9.73 亿，Max 29.19 亿；旧版 Allegretto ¥199 19.46 亿。新版按旧版 ÷ 2 算，为 Real API Pricing 的假设。',
       '<a href="https://wokey.ai/kimi-code-limits">Wokey 方法说明</a>用 8 个 Pro 账号估计每窗口消耗。12 月 7 日的更新样本为旧版 Allegretto，Plus 仍缺直接读数。不同假设下的 K3.1 Pro 用量分别列示。',
@@ -480,8 +513,6 @@ function smallPng(canvas, done){
     ]],
     ['DeepSeek','DeepSeek',null,[
       L.ds+'：V4.1 Flash 低谷 ¥0.02 / ¥1 / ¥4，V4-Pro 低谷 ¥0.15 / ¥4.5 / ¥13.5（缓存 / 未命中 / 输出，每百万 token）。',
-      L.rap+' 统一负载单价：V4.1 Flash 低谷 $0.00966、高峰 $0.01932；V4-Pro 低谷 $0.04774、高峰 $0.09548（每百万 token）。',
-      '<a href="https://github.com/mahonzhan/awesome-coding-plan">awesome-coding-plan</a> 单次修 Bug 任务：V4 Flash 532 万 token，$0.04，3 次全过；V4-Pro 610 万 token，$0.11，3 次过 2 次。'
     ]]
   ];
 
@@ -547,8 +578,8 @@ function smallPng(canvas, done){
     if (p.id === 'mmcn'){
       html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 仅周限 · M3.1 Flash 另有 5 小时限额</b><span>下方为第三方估算，同一套餐的用量不能相加。</span>'+L.mmCN+'</div>';
     }
-    if (p.quota){
-      html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 · 仅周限</b><b>M3.1 Flash · 5 小时及周限</b><span>'+p.quota+' · 未公布月 token 数</span>'+p.link+'</div>';
+    if (p.id === 'mmus'){
+      html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 仅周限，暂无海外月用量样本</b>以下为 M3.1 Flash 同一账号的两种负载。'+L.mmUS+'</div>';
     }
     if (p.messages){
       html += '<div class="message-limit"><b>' + p.messages.model + '</b>' +
@@ -573,7 +604,7 @@ function smallPng(canvas, done){
   function column(ids){ return '<div class="ccol">' + axis() + ids.map(function(id){ return groupHtml(vendor(id)); }).join('') + '</div>'; }
 
   function render(){
-    chart.innerHTML = column(['claude','gpt','step','mmcn','mmus','cc','oc','ds']) + column(['glm','qoder','qoderplus','mimo','kimi','kimipro']);
+    chart.innerHTML = column(['claude','gpt','step','mmcn','mmus','cc','oc']) + column(['glm','qoder','qoderplus','mimo','kimi','kimipro','ds']);
     layoutLabels(document);
     document.getElementById('mode-note').textContent = (mode === 'norm'
       ? '用量按 ' + BUDGET_YUAN + ' ÷ 月费等比折算。$10 套餐的折算值为实际额度的两倍。'
@@ -649,7 +680,6 @@ function smallPng(canvas, done){
       return count;
     });
     var fee = p.id === 'ds' ? '按量' : (p.cur === 'USD' ? '$' : '¥') + p.price;
-    if (p.quota) return '<tr><td class="nw">'+p.name+'</td>'+cells([fee])+'<td colspan="7">未公布月 token 数 · '+p.quota+'</td></tr>';
     var low = Math.min.apply(null,p.rows.map(function(r){ return r.lo; }));
     var high = Math.max.apply(null,p.rows.map(function(r){ return r.hi == null ? r.lo : r.hi; }));
     function range(k){ return fmt(low*k) + '–' + fmt(high*k); }
@@ -664,21 +694,12 @@ function smallPng(canvas, done){
     var f = factor(p);
     var planCell = '<span style="display:inline-flex;align-items:center;gap:6px">' + logo(p) + p.name +
       '</span><br><span style="color:var(--sec);font-size:12px">' + p.tier + '</span>';
-    if (p.quota){
-      dt += '<tr class="first"><td class="nw">'+planCell+'</td><td class="nw">M4 / M3.1 Flash<br>'+p.quota+'</td><td colspan="3">未公布月 token 数</td><td class="num">40–47 / —</td><td class="why">'+p.link+'。'+mmRule+'</td></tr>';
-    }
-    if (p.messages){
-      dt += '<tr class="first"><td class="nw">' + planCell + '</td><td class="nw">' + p.messages.model +
-        '<br>' + messageLimit(p.messages) + '</td><td class="num" colspan="3">暂无月 token 数据</td>' +
-        '<td class="num">' + p.messages.aa + '</td><td class="why">' + L.codex +
-        '提供的是本地消息数估计，任务复杂度和上下文长度会影响实际条数。</td></tr>';
-    }
     p.rows.forEach(function(r, i){
-      var first = i === 0 && !p.messages;
+      var first = i === 0;
       var rng = function(k){ if (p.id === 'mmcn') return (r.lo*k).toFixed(2); return r.hi != null ? fmt(r.lo*k) + '–' + fmt(r.hi*k) : fmt(r.lo*k); };
       dt += '<tr' + (first ? ' class="first"' : '') + '>' +
         '<td class="nw">' + (first ? planCell : '') + '</td>' +
-        '<td class="nw">' + r.m + '<br>' + badge(r) + (r.lab ? ' <span style="color:var(--sec);font-size:12px">' + r.lab[0] + '–' + r.lab[1] + '</span>' : '') + '</td>' +
+        '<td class="nw">' + r.m + '<br>' + badge(r) + (p.messages && r.m === p.messages.model ? '<br>'+messageLimit(p.messages)+' · '+L.codex : '') + (r.lab ? ' <span style="color:var(--sec);font-size:12px">' + r.lab[0] + '–' + r.lab[1] + '</span>' : '') + '</td>' +
         '<td class="num">' + rng(1) + '</td><td class="num">' + rng(f) + '</td><td class="num">' + (r.kind === 'off' ? rng(MIX.i + MIX.o) : r.fresh || '—') + '</td><td class="num">' + (r.aa ? r.aa + (r.historical ? '*' : '') : '—') + '</td>' +
         '<td class="why">' + r.why + (r.confidence ? '<br>' + L.rap + ' 原始置信度为' + r.confidence + '。' : '') + '</td></tr>';
     });

@@ -85,6 +85,9 @@ h2{font-size:16px; font-weight:600; margin:32px 0 2px}
 :root[data-theme="dark"] .src b{color:var(--ink);background:var(--tint)}
 :root[data-theme="dark"] .src{color:var(--tint);background:var(--ink)}
 .row{padding:3px 0}
+.message-limit{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:8px 10px;margin:6px 0;border-left:3px solid var(--c-gpt);background:var(--chip);font-size:12px}
+.message-limit a{color:inherit;text-underline-offset:3px}
+.message-limit strong{font-variant-numeric:tabular-nums}
 #stats tfoot{font-weight:600;background:var(--chip)}
 .track{position:relative; height:38px; margin-inline:7px}
 .gl{position:absolute; top:0; bottom:0; width:1px; background:var(--grid)}
@@ -167,7 +170,7 @@ ul.notes li{margin-bottom:6px}
 
   <section id="part-stats">
   <h2 id="stats-title">各套餐的用量依据</h2>
-  <p class="lead">按图中数据行计数，同一模型有多种依据时分开统计。范围取各行的最低和最高值，单位为亿 token / 月。</p>
+  <p class="lead">仅统计有月 token 数据的行，官方消息数另列。同一模型有多种依据时分开统计。范围取各行的最低和最高值，单位为亿 token / 月。</p>
   <div class="tablewrap"><table id="stats" aria-labelledby="stats-title"><thead><tr>
     <th>套餐</th><th class="num">月费</th><th class="num">数据行</th>
     <th class="num">A 官方换算</th><th class="num">B 账号样本</th><th class="num">C 间接估算</th><th class="num">D 假设推算</th>
@@ -316,6 +319,7 @@ function smallPng(canvas, done){
     ];
   }
 
+  var astraLimit = {model:'GPT-6.3 Astra', range:'18–150', aa:64};
   var V = [
     {id:"claude", name:"Claude Pro", tier:"$20 / 月", price:20, cur:'USD', logo:"Claude", color:"--c-claude", rows:[
       {m:"Sonnet 5", kind:"thi", badge:"同套餐价比", confidence:"中", lo:64.725, why:"由同套餐 Opus 5 的 25.89 亿 × 2.5 推算；基准是两个 Pro 账号 09-14~09-22 的轮询实测。"},
@@ -324,7 +328,7 @@ function smallPng(canvas, done){
       {m:"Opus 5.5", aa:59, kind:"mea", badge:"双账号", confidence:"高", lo:30.46, fresh:"0.94", why:"两个 Pro 账号轮询 /api/oauth/usage，Opus 5.5 ≥95% 区段 13.97 亿 raw token 对应周 +183pp，合并 Real API Pricing 的 11-07 满窗读数。"},
       {m:"Opus 5", kind:"mea", badge:"双账号", confidence:"高", lo:25.89, why:"两个 Pro 账号 09-14~09-22 轮询，Opus 5 共 10.22 亿 raw token = 周 +148pp。"}
     ]},
-    {id:"gpt", name:"ChatGPT Plus", tier:"$20 / 月", price:20, cur:'USD', logo:"GPT", color:"--c-gpt", rows:[
+    {id:"gpt", name:"ChatGPT Plus", messages:astraLimit, tier:"$20 / 月", price:20, cur:'USD', logo:"GPT", color:"--c-gpt", rows:[
       {m:"GPT-6 Luna", aa:28, kind:"mea", badge:"Codex", confidence:"高", lo:92.03, why:"Real API Pricing 的 Codex（effort=max）周窗 6% ≈ 1.376 亿 token，按来源标准负载折算。采样日期为 09-27 至 09-28。"},
       {m:"GPT 5.6 Luna", kind:"mea", badge:"Plus 面板", confidence:"高", lo:70.58, why:"Real API Pricing 的 Plus 面板：1.127 亿 token = 周额度约 6%，按来源标准负载折算。采样日期为 09-08。"},
       {m:"GPT-6.1 Sol", aa:55, historical:true, kind:"mea", badge:"Codex", confidence:"高", lo:15.16, fresh:"0.27", why:"Real API Pricing 以 11-09 两条 Codex 样本折算，周均 3.79 亿 × 4。"},
@@ -384,7 +388,7 @@ function smallPng(canvas, done){
 
   var RULES = [
     ['Claude','Pro','$20',null,L.claude+'按 5 小时及每周共享额度限制。Fable 5.2 的 Pro 限免已于 11 月 16 日（太平洋时间）结束，另购用量不计入订阅。见'+L.fable+'。'],
-    ['ChatGPT','Plus','$20',null,L.codex+'给出的每 5 小时本地消息估计为 GPT-6.3 Astra 18–150、6.2 Astra 6–50、6.2 Sol 17–180、6 Luna 350–3000。云端任务共享额度，另可能受周限约束。'],
+    ['ChatGPT','Plus','$20',null,L.codex+'给出的每 5 小时本地消息估计为 '+astraLimit.model+' '+astraLimit.range+'、6.2 Astra 6–50、6.2 Sol 17–180、6 Luna 350–3000。云端任务共享额度，另可能受周限约束。'],
     ['Command Code','GOAT','$10',null,L.limits+'列出 5 小时最高 $20、每周最高 $50、每月最高 $100。只用 V4.1 Flash 时为 $100，V4 Pro 为 $20。多模型共用额度。'],
     ['OpenCode','Go','$10',null,L.oc+'列出 5 小时上限 20%、周上限 50%。单独用 V4.1 Flash、Flash Fast（限时）、V4 Pro 时，月限分别为 $100、$20、$15。'],
     ['GLM','Lite',118,118,L.glm+'，2000 积分 / 5 小时，10000 积分 / 周。支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash（11-24 至 12-24 抵扣五折）。高峰为周一至周五 14:00–18:00，其余时间按 50% 抵扣。包年 ¥991.2。'],
@@ -508,9 +512,16 @@ function smallPng(canvas, done){
     return '<span class="val" data-x="' + x + '">' + (word ? '<i>' + word + '</i> ' : '') + fmt(v) + '</span>';
   }
 
+  function messageLimit(limit){
+    return '<strong>每 5 小时约 ' + limit.range + ' 条本地消息</strong>';
+  }
   function groupHtml(p){
     var f = mode === 'norm' ? factor(p) : 1;
     var html = '<div class="vgroup"><div class="vhead">' + logo(p) + '<b>' + p.name + '</b><small>' + p.tier + '</small></div>';
+    if (p.messages){
+      html += '<div class="message-limit"><b>' + p.messages.model + '</b>' +
+        messageLimit(p.messages) + L.codex + '</div>';
+    }
     p.rows.forEach(function(r, ri){
       var lo = r.lo * f, hi = r.hi != null ? r.hi * f : null;
       var a = pos(lo), b = hi != null ? pos(hi) : a;
@@ -618,10 +629,19 @@ function smallPng(canvas, done){
   var dt = '';
   V.forEach(function(p){
     var f = factor(p);
+    var planCell = '<span style="display:inline-flex;align-items:center;gap:6px">' + logo(p) + p.name +
+      '</span><br><span style="color:var(--sec);font-size:12px">' + p.tier + '</span>';
+    if (p.messages){
+      dt += '<tr class="first"><td class="nw">' + planCell + '</td><td class="nw">' + p.messages.model +
+        '<br>' + messageLimit(p.messages) + '</td><td class="num" colspan="3">暂无月 token 数据</td>' +
+        '<td class="num">' + p.messages.aa + '</td><td class="why">' + L.codex +
+        '提供的是本地消息数估计，任务复杂度和上下文长度会影响实际条数。</td></tr>';
+    }
     p.rows.forEach(function(r, i){
+      var first = i === 0 && !p.messages;
       var rng = function(k){ return r.hi != null ? fmt(r.lo*k) + '–' + fmt(r.hi*k) : fmt(r.lo*k); };
-      dt += '<tr' + (i === 0 ? ' class="first"' : '') + '>' +
-        '<td class="nw">' + (i === 0 ? '<span style="display:inline-flex;align-items:center;gap:6px">' + logo(p) + p.name + '</span><br><span style="color:var(--sec);font-size:12px">' + p.tier + '</span>' : '') + '</td>' +
+      dt += '<tr' + (first ? ' class="first"' : '') + '>' +
+        '<td class="nw">' + (first ? planCell : '') + '</td>' +
         '<td class="nw">' + r.m + '<br>' + badge(r) + (r.lab ? ' <span style="color:var(--sec);font-size:12px">' + r.lab[0] + '–' + r.lab[1] + '</span>' : '') + '</td>' +
         '<td class="num">' + rng(1) + '</td><td class="num">' + rng(f) + '</td><td class="num">' + (r.kind === 'off' ? rng(MIX.i + MIX.o) : r.fresh || '—') + '</td><td class="num">' + (r.aa ? r.aa + (r.historical ? '*' : '') : '—') + '</td>' +
         '<td class="why">' + r.why + (r.confidence ? '<br>' + L.rap + ' 原始置信度为' + r.confidence + '。' : '') + '</td></tr>';

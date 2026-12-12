@@ -51,13 +51,16 @@ h2{font-size:16px; font-weight:600; margin:32px 0 2px}
 .chart{--lab:172px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px 20px}
 .ccol{min-width:0}
 .axis, .row{display:grid; grid-template-columns:var(--lab) minmax(0,1fr); column-gap:10px}
-.axis{position:relative; height:44px; font-size:11px; line-height:12px; color:var(--muted)}
-.axis .ticks{position:relative; grid-column:2; margin-inline:7px}
+.axis{position:relative; align-items:center; font-size:12px; line-height:20px; color:var(--sec); font-variant-numeric:tabular-nums}
+.axis .ticks{position:relative;height:20px;container-type:inline-size; grid-column:2; margin-inline:7px}
 .axis .ticks span{position:absolute; top:0; transform:translateX(-50%); white-space:nowrap}
 .axis .ticks span:first-child{transform:none}
-.axis .ticks span:last-child{transform:translateX(-100%)}
-.axis .ticks .minor{top:14px}
-.axis .ticks .lower{top:28px}
+.axis .ticks span:last-child{transform:translateX(-72%)}
+.axis .blank{font-weight:600}
+.axis .ticks .minor{font-size:11px;font-weight:400}
+.axis .ticks span:not(.minor){font-weight:650}
+@container (max-width:275px){.axis .ticks span{font-size:11px}.axis .ticks .minor{display:none}}
+:root{--c-mm:#df3862;--c-step:#1484cf}
 .vgroup{margin-top:8px; padding-top:8px; border-top:0.5px solid var(--line)}
 .vhead{display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; margin-bottom:4px; font-size:14px}
 .vhead b{font-weight:600}
@@ -125,7 +128,7 @@ ul.notes li{margin-bottom:6px}
   .axis, .row{grid-template-columns:minmax(0,1fr)}
   .row{margin-bottom:4px}
   .mlabel{flex-direction:row; flex-wrap:wrap; align-items:center; gap:2px 6px; margin-top:2px}
-  .axis .blank{display:none}
+  .axis .blank{margin:0 0 3px}
   .axis .ticks{grid-column:1}
 }
 .beta{display:inline-block; vertical-align:middle; padding:2px 7px; border:1px solid currentColor; border-radius:999px; font-size:12px; font-weight:600; line-height:1.4; color:var(--sec)}
@@ -170,7 +173,7 @@ ul.notes li{margin-bottom:6px}
 
   <section id="part-stats">
   <h2 id="stats-title">各套餐的用量依据</h2>
-  <p class="lead">仅统计有月 token 数据的行，官方消息数另列。同一模型有多种依据时分开统计。范围取各行的最低和最高值，单位为亿 token / 月。</p>
+  <p class="lead">仅统计有月 token 数据的行，消息条数和相对额度另列。同一模型有多种依据时分开统计。范围取各行的最低和最高值，单位为亿 token / 月。</p>
   <div class="tablewrap"><table id="stats" aria-labelledby="stats-title"><thead><tr>
     <th>套餐</th><th class="num">月费</th><th class="num">数据行</th>
     <th class="num">A 官方换算</th><th class="num">B 账号样本</th><th class="num">C 间接估算</th><th class="num">D 假设推算</th>
@@ -266,6 +269,11 @@ function smallPng(canvas, done){
   var kimiPro = [KIMI_WIN / kimiUsed(0.1) / 100, KIMI_WIN / kimiUsed(0) / 100];
 
   var L = {
+    step:'<a href="https://platform.stepfun.com/docs/zh/step-plan/pricing">Step Plan 计费</a>',
+    stepRates:'<a href="https://platform.stepfun.com/docs/zh/guides/pricing/details">Step 模型价格</a>',
+    mmCN:'<a href="https://www.minimax.cn/m-plan">国内订阅页</a>',
+    mmUS:'<a href="https://www.minimax.io/m-plan">海外订阅页</a>',
+    mmRules:'<a href="https://platform.minimaxi.com/docs/m-plan/intro">M Plan 用量说明</a>',
     codex:'<a href="https://developers.openai.com/codex/pricing/">Codex 官方用量表</a>',
     claude:'<a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan">Claude Pro 说明</a>',
     fable:'<a href="https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers">Fable 活动规则</a>',
@@ -320,6 +328,8 @@ function smallPng(canvas, done){
   }
 
   var astraLimit = {model:'GPT-6.3 Astra', range:'18–150', aa:64};
+  var stepLow = 1600 / blend(0.70,7,20) / 100;
+  var mmRule = L.mmRules+'中，M4 只扣周额度，M3.1 Flash 同时扣 5 小时和周额度。官方未给出固定月 token 数，国内和海外的 Go 基准不能直接比较。';
   var V = [
     {id:"claude", name:"Claude Pro", tier:"$20 / 月", price:20, cur:'USD', logo:"Claude", color:"--c-claude", rows:[
       {m:"Sonnet 5", kind:"thi", badge:"同套餐价比", confidence:"中", lo:64.725, why:"由同套餐 Opus 5 的 25.89 亿 × 2.5 推算；基准是两个 Pro 账号 09-14~09-22 的轮询实测。"},
@@ -338,6 +348,13 @@ function smallPng(canvas, done){
       {m:"GPT 5.5", kind:"thi", badge:"同套餐价比", confidence:"中", lo:4.766, why:"由同套餐 GPT 5.6 Sol 6.16 亿 × 0.774 推算。"},
       {m:"GPT-6 Astra", aa:57, historical:true, kind:"mea", badge:"Plus 面板", confidence:"高", lo:1.59, why:"Real API Pricing 的 Plus 面板：1034 万 token = 周窗剩余 26pt；原始负载，未折算到统一负载。采样日期为 09-11。"}
     ]},
+    {id:"step", name:"StepFun · Step Plan Plus", tier:"¥99 / 月", price:99, cur:'CNY', color:"--c-step", rows:[
+      {m:'Step 5', aa:40, kind:'off', badge:'月度积分', lo:stepLow/2, hi:stepLow, lab:['高峰','低谷'], why:L.step+' 每月 1,600M Credits，100 万积分抵 ¥1。'+L.stepRates+' 每百万 token 缓存读取、未命中输入、输出分别 ¥0.70、¥7、¥20。标准负载低谷 ¥0.954，高峰扣双倍。'}
+    ]},
+    {id:"mmcn", name:"MiniMax M Plan · 国内", tier:"Explore · ¥119 / 月", price:119, cur:'CNY', color:"--c-mm", rows:[],
+      quota:'国内 Go 的 3 倍用量', link:L.mmCN},
+    {id:"mmus", name:"MiniMax M Plan · 海外", tier:"Go · $22 / 月", price:22, cur:'USD', color:"--c-mm", rows:[],
+      quota:'海外 Go 基准档', link:L.mmUS},
     {id:"cc", name:"Command Code GOAT", tier:"$10 / 月", price:10, cur:'USD', color:"--c-cc", rows:[
       usageRow('V4.1 Flash',100,0.003,0.15,0.60,L.limits+'、'+L.cc,true,32),
       usageRow('V4 Flash',60,0.003,0.15,0.60,L.cc,true),
@@ -387,6 +404,9 @@ function smallPng(canvas, done){
   ];
 
   var RULES = [
+    ['StepFun','Step Plan Plus',99,99,L.step+' 每月 1,600M Credits，不结转。北京时间周一至周五 09:00–12:00、14:00–18:00，Step 5 扣双倍积分。部分老订阅例外。'],
+    ['MiniMax','国内 Explore',119,119,L.mmCN+'，用量为国内 Go 的 3 倍。'+mmRule],
+    ['MiniMax','海外 Go','$22',null,L.mmUS+'，海外入门档。'+mmRule],
     ['Claude','Pro','$20',null,L.claude+'按 5 小时及每周共享额度限制。Fable 5.2 的 Pro 限免已于 11 月 16 日（太平洋时间）结束，另购用量不计入订阅。见'+L.fable+'。'],
     ['ChatGPT','Plus','$20',null,L.codex+'给出的每 5 小时本地消息估计为 '+astraLimit.model+' '+astraLimit.range+'、6.2 Astra 6–50、6.2 Sol 17–180、6 Luna 350–3000。云端任务共享额度，另可能受周限约束。'],
     ['Command Code','GOAT','$10',null,L.limits+'列出 5 小时最高 $20、每周最高 $50、每月最高 $100。只用 V4.1 Flash 时为 $100，V4 Pro 为 $20。多模型共用额度。'],
@@ -405,6 +425,8 @@ function smallPng(canvas, done){
   ];
 
   var RAW = [
+    ['Step Plan Plus',null,'--c-step',[L.step+' · '+L.stepRates+'。1,600 ÷ 0.954 ÷ 100 ≈ 16.77 亿 token，全部在高峰使用约 8.39 亿。']],
+    ['MiniMax M Plan',null,'--c-mm',[L.mmCN+' Explore ¥119 / 月，'+L.mmUS+' Go $22 / 月。',mmRule]],
     ['Claude Pro','Claude',null,[
       L.wokey+' 12 月 7 日统计 138 个账号。按各自模型组合折合每周约 $170 API 价值，中间一半为 $157–176，周均约 2590 万非缓存 token。',
       L.rap+' 的 12 月 8 日 Sonnet 5.5 样本折合 38.26 亿/月。Opus 5 和 5.5 使用较早的双账号记录。'+L.fable+'中的赠送额度已到期。'
@@ -455,14 +477,10 @@ function smallPng(canvas, done){
     ]]
   ];
 
-  var DMIN = 0.15, DMAX = 220;
-  var TICKS = [
-    [DMIN, '1500 万'], [0.3, '3000 万', 'minor'],
-    [1, '1 亿'], [3, '3 亿', 'minor'],
-    [10, '10 亿'], [30, '30 亿', 'minor'],
-    [50, '50 亿'], [90, '90 亿', 'minor'],
-    [120, '120 亿', 'lower'], [DMAX, '220 亿']
-  ];
+  var DMIN = 0.1, DMAX = 300;
+  var TICKS = [DMIN,0.3,1,3,10,30,100,DMAX].map(function(n,i){
+    return [n,String(n),i % 2 && n !== DMAX ? 'minor' : ''];
+  });
   function pos(v){ return Math.log10(v/DMIN) / Math.log10(DMAX/DMIN) * 100; }
   function fmt(v){
     if (v >= 10) return v.toFixed(1);
@@ -478,7 +496,7 @@ function smallPng(canvas, done){
   var mode = 'norm';
 
   function axis(){
-    return '<div class="axis"><div class="blank"></div><div class="ticks">' +
+    return '<div class="axis"><div class="blank">亿 token / 月 · 对数轴</div><div class="ticks">' +
       TICKS.map(function(tick){
         return '<span' + (tick[2] ? ' class="' + tick[2] + '"' : '') + ' style="left:' + pos(tick[0]) + '%">' + tick[1] + '</span>';
       }).join('') + '</div></div>';
@@ -518,6 +536,9 @@ function smallPng(canvas, done){
   function groupHtml(p){
     var f = mode === 'norm' ? factor(p) : 1;
     var html = '<div class="vgroup"><div class="vhead">' + logo(p) + '<b>' + p.name + '</b><small>' + p.tier + '</small></div>';
+    if (p.quota){
+      html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 · 仅周限</b><b>M3.1 Flash · 5 小时及周限</b><span>'+p.quota+' · 未公布月 token 数</span>'+p.link+'</div>';
+    }
     if (p.messages){
       html += '<div class="message-limit"><b>' + p.messages.model + '</b>' +
         messageLimit(p.messages) + L.codex + '</div>';
@@ -541,7 +562,7 @@ function smallPng(canvas, done){
   function column(ids){ return '<div class="ccol">' + axis() + ids.map(function(id){ return groupHtml(vendor(id)); }).join('') + '</div>'; }
 
   function render(){
-    chart.innerHTML = column(['claude','gpt','cc','oc','ds']) + column(['glm','qoder','qoderplus','mimo','kimi','kimipro']);
+    chart.innerHTML = column(['claude','gpt','step','mmcn','mmus','cc','oc','ds']) + column(['glm','qoder','qoderplus','mimo','kimi','kimipro']);
     layoutLabels(document);
     document.getElementById('mode-note').textContent = (mode === 'norm'
       ? '用量按 ' + BUDGET_YUAN + ' ÷ 月费等比折算。$10 套餐的折算值为实际额度的两倍。'
@@ -616,9 +637,10 @@ function smallPng(canvas, done){
       totals[i] += count;
       return count;
     });
+    var fee = p.id === 'ds' ? '按量' : (p.cur === 'USD' ? '$' : '¥') + p.price;
+    if (p.quota) return '<tr><td class="nw">'+p.name+'</td>'+cells([fee])+'<td colspan="7">未公布月 token 数 · '+p.quota+'</td></tr>';
     var low = Math.min.apply(null,p.rows.map(function(r){ return r.lo; }));
     var high = Math.max.apply(null,p.rows.map(function(r){ return r.hi == null ? r.lo : r.hi; }));
-    var fee = p.id === 'ds' ? '按量' : (p.cur === 'USD' ? '$' : '¥') + p.price;
     function range(k){ return fmt(low*k) + '–' + fmt(high*k); }
     return '<tr><td class="nw">' + p.name + '</td>' + cells([fee,p.rows.length].concat(counts,range(1),range(factor(p)))) + '</tr>';
   }).join('');
@@ -631,6 +653,9 @@ function smallPng(canvas, done){
     var f = factor(p);
     var planCell = '<span style="display:inline-flex;align-items:center;gap:6px">' + logo(p) + p.name +
       '</span><br><span style="color:var(--sec);font-size:12px">' + p.tier + '</span>';
+    if (p.quota){
+      dt += '<tr class="first"><td class="nw">'+planCell+'</td><td class="nw">M4 / M3.1 Flash<br>'+p.quota+'</td><td colspan="3">未公布月 token 数</td><td class="num">40–47 / —</td><td class="why">'+p.link+'。'+mmRule+'</td></tr>';
+    }
     if (p.messages){
       dt += '<tr class="first"><td class="nw">' + planCell + '</td><td class="nw">' + p.messages.model +
         '<br>' + messageLimit(p.messages) + '</td><td class="num" colspan="3">暂无月 token 数据</td>' +

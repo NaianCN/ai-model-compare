@@ -159,7 +159,7 @@ ul.notes li{margin-bottom:6px}
   </div>
 
   <div class="card" id="part-chart">
-    <h2 class="source-heading">用量依据 <small>按原始证据分级，字母表示可核验程度。同一套餐和模型优先保留 A 级。</small></h2>
+    <h2 class="source-heading">用量依据 <small>按原始证据分级，字母表示可核验程度。同一套餐内，每个模型只保留最高等级的来源（A ＞ B ＞ C ＞ D）。</small></h2>
     <div class="source-key" id="source-key"></div>
     <div class="key">
       <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor"/></svg>单一数值</span>
@@ -173,7 +173,7 @@ ul.notes li{margin-bottom:6px}
 
   <section id="part-stats">
   <h2 id="stats-title">各套餐的用量依据</h2>
-  <p class="lead">仅统计有月 token 数据的行，官方消息条数另列。同一套餐内，有 A 级换算的模型只列官方数据，其他模型按来源分行统计。范围取各行的最低和最高值，单位为亿 token / 月。</p>
+  <p class="lead">仅统计有月 token 数据的行，官方消息条数另列。同一套餐、同一模型只统计最高等级的来源。同级多份来源分别计行。范围取各行的最低和最高值，单位为亿 token / 月。</p>
   <div class="tablewrap"><table id="stats" aria-labelledby="stats-title"><thead><tr>
     <th>套餐</th><th class="num">月费</th><th class="num">数据行</th>
     <th class="num">A 官方换算</th><th class="num">B 账号样本</th><th class="num">C 间接估算</th><th class="num">D 假设推算</th>
@@ -340,8 +340,8 @@ function smallPng(canvas, done){
     }));
   }
 
-  function kimiDial(model,amount){
-    return {m:model,kind:'thi',badge:'ModelDial',lo:amount,
+  function kimiDial(model,amount,aa){
+    return {m:model,aa:aa,kind:'thi',badge:'ModelDial',lo:amount,
       why:L.dial+' 按 Kimi Code 五小时窗口和月额度比例估算，缓存 93%、未命中输入 6.7%、含思考输出 0.3%。按原月池列示。'};
   }
   function plusDial(model,aa,monthly,method){
@@ -417,7 +417,7 @@ function smallPng(canvas, done){
       {m:'MiMo-V2.6-Flash', aa:27, kind:'off', badge:'积分系数', lo:mimo(11e9,2,100,200), hi:mimo(11e9,2,100,200)/0.8, lab:['日间','夜间'], why:'系数 2 / 100 / 200（'+L.mimo+'）。'},
     ]},
     {id:'kimi', name:'Kimi Plus', tier:'¥99 / 月', price:99, cur:'CNY', logo:'Kimi', color:'--c-kimi', rows:[
-      kimiDial('K3.1-Pro 256K',2.19),
+      kimiDial('K3.1-Pro 256K',2.19,47),
       kimiDial('K3',2.3),
       kimiDial('K3-256K',4.6),
       {m:'K3.1-Pro 256K', aa:47, kind:'est', badge:'跨档外推', lo:kimiPro[0]/2, hi:kimiPro[1]/2, est:1, why:'Pro 的估算 ÷ 2，依据官方额度倍数 Plus 2×、Pro 4×（<a href="https://www.kimi.com/membership/pricing">Kimi 价格页</a>）。这个倍数写的是 Agent 额度，Kimi Code 是否同比未确认。'},
@@ -441,10 +441,22 @@ function smallPng(canvas, done){
     ]}
   ];
 
-  // 同一套餐同一模型有官方换算时，主图、统计和明细只使用该依据。
+  var evidence = {
+    off: ['A', '官方换算', '官方额度和单价可直接计算'],
+    mea: ['B', '账号样本', '以对应套餐和模型的记录为主'],
+    thi: ['C', '间接估算', '价比、外部公式或样本拟合'],
+    est: ['D', '假设推算', '旧档位、经验值或未验证倍率']
+  };
+  // 只在同一套餐、同一型号内比较。保留最高等级的全部来源和原有行序。
   V.forEach(function(plan){
-    var official = new Set(plan.rows.filter(function(r){return r.kind==='off';}).map(function(r){return r.m;}));
-    plan.rows = plan.rows.filter(function(r){return r.kind==='off' || !official.has(r.m);});
+    var best = new Map();
+    plan.rows.forEach(function(row){
+      var grade = evidence[row.kind][0];
+      if (!best.has(row.m) || grade < best.get(row.m)) best.set(row.m,grade);
+    });
+    plan.rows = plan.rows.filter(function(row){
+      return evidence[row.kind][0] === best.get(row.m);
+    });
   });
 
   var RULES = [
@@ -470,9 +482,8 @@ function smallPng(canvas, done){
 
   var RAW = [
     ['Step Plan Plus',null,'--c-step',[L.step+' · '+L.stepRates+'。1,600 ÷ 0.954 ÷ 100 ≈ 16.77 亿 token，全部在高峰使用约 8.39 亿。']],
-    ['MiniMax M Plan',null,'--c-mm',[L.mmCN+' Explore ¥119 / 月，'+L.mmUS+' Go $22 / 月。',mmRule,L.witch+' 海外 Go 的 M3.1 Flash 按四周估计，低缓存约 25.18 亿，高缓存约 48 亿。国内 Explore 低缓存按国内 Go 的三倍估算。',L.acp+' 估计国内 Explore 的 M4 每月 6.28 亿。'+L.mzz+' 按 95% 缓存估计 M4 为 4.49 亿、M3.1 Flash 为 53.2 亿。'+L.mmRap+' 的 47.94 亿来自旧版 Flash Preview。']],
+    ['MiniMax M Plan',null,'--c-mm',[L.mmCN+' Explore ¥119 / 月，'+L.mmUS+' Go $22 / 月。',mmRule,L.witch+' 海外 Go 的 M3.1 Flash 按四周估计，低缓存样本约 25.18 亿。国内 Explore 低缓存按国内 Go 的三倍估算。',L.acp+' 估计国内 Explore 的 M4 每月 6.28 亿。'+L.mzz+' 按 95% 缓存估计 M4 为 4.49 亿、M3.1 Flash 为 53.2 亿。'+L.mmRap+' 的 47.94 亿来自旧版 Flash Preview。']],
     ['Claude Pro','Claude',null,[
-      L.dial+' 收录 SemiAnalysis 10 月 5 日的 Agent 负载月估算，Sonnet 5.5 约 42 亿、Opus 5.5 约 29 亿。'+L.x2v+' 另测高缓存负载，按四周折算 46 亿。',
       L.wokey+' 12 月 7 日统计 138 个账号。按各自模型组合折合每周约 $170 API 价值，中间一半为 $157–176，周均约 2590 万非缓存 token。',
       L.rap+' 的 12 月 8 日 Sonnet 5.5 样本折合 38.26 亿/月。Opus 5 和 5.5 使用较早的双账号记录。'+L.fable+'中的赠送额度已到期。'
     ]],
@@ -506,10 +517,7 @@ function smallPng(canvas, done){
       '<a href="https://www.kimi.com/membership/pricing">官方价格页</a>：额度倍数 Go 基准，Plus 2×，Pro 4×，Max 14×，Ultra 28×。官方不公布 token 或积分额度，加油包价格"近似官方 API 价"。',
       L.dial+' 以 93% 缓存和 0.3% 输出量推算 K3.1 Pro，Plus 约 2.19 亿、Pro 约 4.33 亿。K3-256K 单列，不能与 K3 相加。',
       L.cp+'（95% 缓存，估算，不是实测）：Plus K3 0.32 亿 / 月，K3 256K 0.65，K2.8-Preview 0.99（五折）；Pro K3.1-Pro 1.91，高速版 0.95，K3 1.62，K2.8-Preview 4.96。5 小时 = 月 ÷ 25。',
-      L.rap+'：Plus K3 1.95 亿，Pro 9.73 亿，Max 29.19 亿；旧版 Allegretto ¥199 19.46 亿。新版按旧版 ÷ 2 算，为 Real API Pricing 的假设。',
       '<a href="https://wokey.ai/kimi-code-limits">Wokey 方法说明</a>用 8 个 Pro 账号估计每窗口消耗。12 月 7 日的更新样本为旧版 Allegretto，Plus 仍缺直接读数。不同假设下的 K3.1 Pro 用量分别列示。',
-      '<a href="https://github.com/Fei2411/real-api-pricing/pull/138">real-api-pricing PR #138</a>，旧版 Allegretto 一次 22 分钟会话：1596 万 token（95.27% 缓存）消耗周额度 16.33%，反推高速版约 0.98 亿 / 周。',
-      '<a href="https://blog.csdn.net/kuyu05/article/details/163857784">CSDN</a>：旧版 Moderato K3 约 2400 万 / 周，Allegretto 约 1 亿 / 周。'
     ]],
     ['DeepSeek','DeepSeek',null,[
       L.ds+'：V4.1 Flash 低谷 ¥0.02 / ¥1 / ¥4，V4-Pro 低谷 ¥0.15 / ¥4.5 / ¥13.5（缓存 / 未命中 / 输出，每百万 token）。',
@@ -541,12 +549,6 @@ function smallPng(canvas, done){
       }).join('') + '</div></div>';
   }
 
-  var evidence = {
-    off: ['A', '官方换算', '官方额度和单价可直接计算'],
-    mea: ['B', '账号样本', '以对应套餐和模型的记录为主'],
-    thi: ['C', '间接估算', '价比、外部公式或样本拟合'],
-    est: ['D', '假设推算', '旧档位、经验值或未验证倍率']
-  };
   function grade(kind){
     var item = evidence[kind];
     return '<span class="src ' + kind + '"><b>' + item[0] + '</b>' + item[1] + '</span>';
@@ -579,7 +581,7 @@ function smallPng(canvas, done){
       html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 仅周限 · M3.1 Flash 另有 5 小时限额</b><span>下方为第三方估算，同一套餐的用量不能相加。</span>'+L.mmCN+'</div>';
     }
     if (p.id === 'mmus'){
-      html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 仅周限，暂无海外月用量样本</b>以下为 M3.1 Flash 同一账号的两种负载。'+L.mmUS+'</div>';
+      html += '<div class="message-limit" style="border-color:var(--c-mm)"><b>M4 仅周限，暂无海外月用量样本</b>以下为 M3.1 Flash 低缓存样本。'+L.mmUS+'</div>';
     }
     if (p.messages){
       html += '<div class="message-limit"><b>' + p.messages.model + '</b>' +
